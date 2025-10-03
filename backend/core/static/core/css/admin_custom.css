@@ -1,0 +1,61 @@
+/* 调整Django Admin过滤器宽度 */
+.change-list .filtered .results,
+.change-list .filtered .paginator {
+    margin-right: 240px !important;
+}
+
+#changelist-filter {
+    width: 220px !important;
+    right: 0 !important;
+}
+
+#changelist-filter h2 {
+    font-size: 14px;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+#changelist-filter h3 {
+    font-size: 12px;
+    margin: 10px 0 5px 0;
+    padding: 0 12px;
+}
+
+#changelist-filter ul {
+    margin: 0;
+    padding: 0 12px 10px 12px;
+}
+
+#changelist-filter li {
+    margin: 2px 0;
+    line-height: 1.3;
+}
+
+/* 确保主要内容区域有足够空间 */
+#changelist {
+    width: auto !important;
+    margin-right: 240px !important;
+}
+
+/* 调整日期选择器等表单元素的宽度 */
+#changelist-filter select,
+#changelist-filter input[type="text"] {
+    width: 100% !important;
+    max-width: 200px;
+    box-sizing: border-box;
+}
+
+/* 移动设备响应式调整 */
+@media (max-width: 1024px) {
+    .change-list .filtered .results,
+    .change-list .filtered .paginator,
+    #changelist {
+        margin-right: 0 !important;
+    }
+    
+    #changelist-filter {
+        width: 100% !important;
+        position: relative !important;
+        margin-bottom: 20px;
+    }
+}

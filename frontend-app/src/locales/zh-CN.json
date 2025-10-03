@@ -1,0 +1,248 @@
+{
+  "app": {
+    "title": "XXX 高科企业官网",
+    "description": "专业的高精密制造解决方案提供商"
+  },
+  "navigation": {
+    "home": "首页",
+    "products": "产品服务",
+    "about": "关于我们",
+    "contact": "联系我们"
+  },
+  "home": {
+    "welcome": "欢迎来到 {company}",
+    "solutions": "专业制造解决方案",
+    "learnMore": "了解更多",
+    "exploreProducts": "探索产品",
+    "learnAboutUs": "了解我们",
+    "contactUs": "联系我们",
+    "carousel": {
+      "innovation": {
+        "title": "创新精密制造",
+        "description": "专业CNC加工、PCB制造、特种材料定制，满足您的高精度需求"
+      },
+      "quality": {
+        "title": "卓越品质保证", 
+        "description": "严格的质量控制体系，确保每一件产品都达到最高标准"
+      },
+      "service": {
+        "title": "全球服务网络",
+        "description": "快速响应、准时交付，为您提供全方位的技术支持和售后服务"
+      }
+    }
+  },
+  "products": {
+    "title": "产品与服务",
+    "description": "探索我们的高精密制造解决方案",
+    "categories": "产品分类",
+    "allProducts": "全部产品",
+    "specificationsLabel": "技术参数",
+    "applications": "应用场景",
+    "price": "价格",
+    "featured": "仅显示特色产品",
+    "totalProducts": "共 {count} 个产品",
+    "filteredByCategory": "按分类筛选",
+    "selectedCategory": "已选分类",
+    "searchResultsFor": "搜索: {query}",
+    "search": "搜索产品",
+    "noProductsFound": "未找到相关产品",
+    "noImage": "暂无图片",
+    "relatedProducts": "相关产品",
+    "back": "返回",
+    "imageGallery": "图片画廊",
+    "imageGallerySelect": "从图库选择",
+    "selectFromGallery": "从图库选择",
+    "filterByType": "按类型筛选",
+    "selectedCount": "已选: {count}",
+    "noImagesFound": "未找到图片",
+    "specifications": {
+      "material": "材质",
+      "size": "尺寸",
+      "weight": "重量",
+      "color": "颜色"
+    },
+    "fileTypes": {
+      "image": "图片",
+      "video": "视频",
+      "document": "文档"
+    },
+    "setAsMain": "设为主图",
+    "mainImage": "主图",
+    "viewByCategory": "按分类",
+    "viewAllProducts": "所有产品",
+    "currentView": "视图",
+    "products": "个产品",
+    "uncategorized": "未分类",
+    "viewDetails": "查看详情",
+    "contact": "联系"
+  },
+  "about": {
+    "title": "关于我们",
+    "description": "了解我们的企业文化和专业团队",
+    "developmentHistory": "发展历程",
+    "coreValues": "核心价值观",
+    "team": "团队风采",
+    "certificates": "资质证书"
+  },
+  "contact": {
+    "title": "联系我们",
+    "description": "随时为您提供专业的咨询服务",
+    "name": "姓名",
+    "email": "邮箱",
+    "phone": "电话",
+    "company": "公司",
+    "message": "留言内容",
+    "messagePlaceholder": "请输入您的留言内容，或从采购车自动填充",
+    "submit": "提交留言",
+    "success": "留言提交成功！",
+    "error": "留言提交失败，请重试"
+  },
+  "auth": {
+    "login": {
+      "title": "登录",
+      "description": "登录您的账户",
+      "submit": "登录"
+    },
+    "register": {
+      "title": "注册",
+      "description": "创建新账户",
+      "submit": "注册"
+    },
+    "username": "用户名",
+    "usernameOrEmail": "用户名或邮箱",
+    "usernameOrEmailPlaceholder": "请输入用户名或邮箱",
+    "email": "邮箱",
+    "emailPlaceholder": "请输入邮箱地址",
+    "password": "密码",
+    "passwordPlaceholder": "请输入密码",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "请再次输入密码",
+    "firstName": "姓名",
+    "firstNamePlaceholder": "请输入您的姓名"
+  },
+  "user": {
+    "center": "用户中心",
+    "menu": {
+      "profile": "个人资料",
+      "security": "账户安全", 
+      "messages": "我的消息",
+      "messageHistory": "留言历史"
+    },
+    "roles": {
+      "superadmin": "超级管理员",
+      "editor": "编辑",
+      "customer": "客户"
+    },
+    "profile": {
+      "title": "个人资料",
+      "description": "管理您的个人信息",
+      "avatar": "头像",
+      "username": "用户名",
+      "email": "邮箱",
+      "phone": "电话",
+      "firstName": "名字",
+      "lastName": "姓氏",
+      "company": "公司",
+      "save": "保存",
+      "reset": "重置",
+      "updateSuccess": "个人信息更新成功",
+      "updateError": "更新失败"
+    },
+    "security": {
+      "title": "账户安全",
+      "description": "管理您的账户安全设置",
+      "password": {
+        "title": "修改密码",
+        "current": "当前密码",
+        "currentPlaceholder": "请输入当前密码",
+        "new": "新密码",
+        "newPlaceholder": "请输入新密码",
+        "confirm": "确认密码",
+        "confirmPlaceholder": "请再次输入新密码",
+        "change": "修改密码"
+      },
+      "sessions": {
+        "title": "登录会话",
+        "logout": "退出登录",
+        "device": "设备",
+        "ipAddress": "IP地址",
+        "lastActivity": "最后活动"
+      },
+      "twoFactor": {
+        "title": "双因素认证",
+        "description": "启用双因素认证提高账户安全性",
+        "enabled": "已启用",
+        "disabled": "已禁用"
+      }
+    },
+    "messages": {
+      "title": "我的消息",
+      "description": "查看和管理您的消息",
+      "inbox": "收件箱",
+      "empty": "暂无消息",
+      "unread": "未读",
+      "important": "重要",
+      "sent": "已发送",
+      "tabs": {
+        "all": "全部",
+        "unread": "未读",
+        "important": "重要",
+        "sent": "已发送"
+      }
+    },
+    "messageHistory": {
+      "title": "我的留言历史",
+      "description": "查看您提交的所有留言记录",
+      "myMessages": "我的留言",
+      "empty": "您还没有提交过留言",
+      "fetchError": "获取留言历史失败",
+      "status": {
+        "pending": "待审核",
+        "approved": "已审核", 
+        "rejected": "已拒绝"
+      }
+    }
+  },
+  "common": {
+    "language": "语言",
+    "chinese": "中文",
+    "english": "英文",
+    "german": "德文",
+    "russian": "俄文",
+    "readMore": "查看更多",
+    "loading": "加载中...",
+    "error": "错误",
+    "search": "搜索",
+    "reset": "重置",
+    "actions": "操作",
+    "view": "查看",
+    "edit": "编辑",
+    "delete": "删除",
+    "refresh": "刷新",
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "success": "成功",
+    "back": "返回",
+    "clear": "清空",
+    "searchCategories": "搜索分类...",
+    "noCategoriesFound": "未找到分类",
+    "selectCategory": "选择分类"
+  },
+  "cart": {
+    "title": "采购清单",
+    "empty": "采购清单为空",
+    "notesPlaceholder": "添加备注（可选）",
+    "remove": "移除",
+    "sendEmail": "发送邮件",
+    "copyContent": "复制内容",
+    "leaveMessage": "留言询价",
+    "clearAll": "清空全部",
+    "addToCart": "加入采购清单",
+    "itemAdded": "已加入采购清单",
+    "viewCart": "查看采购清单",
+    "purchaseOrder": "采购单",
+    "importCartItems": "导入采购车商品",
+    "importFile": "导入采购清单文件"
+  }
+}

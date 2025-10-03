@@ -1,0 +1,248 @@
+{
+  "app": {
+    "title": "XXX High-Tech Enterprise Website",
+    "description": "Professional High-Precision Manufacturing Solutions Provider"
+  },
+  "navigation": {
+    "home": "Home",
+    "products": "Products & Services",
+    "about": "About Us",
+    "contact": "Contact"
+  },
+  "home": {
+    "welcome": "Welcome to {company}",
+    "solutions": "Professional Manufacturing Solutions",
+    "learnMore": "Learn More",
+    "exploreProducts": "Explore Products",
+    "learnAboutUs": "Learn About Us",
+    "contactUs": "Contact Us",
+    "carousel": {
+      "innovation": {
+        "title": "Innovative Precision Manufacturing",
+        "description": "Professional CNC machining, PCB manufacturing, special material customization to meet your high-precision needs"
+      },
+      "quality": {
+        "title": "Excellent Quality Assurance", 
+        "description": "Strict quality control system ensures every product meets the highest standards"
+      },
+      "service": {
+        "title": "Global Service Network",
+        "description": "Quick response, on-time delivery, providing comprehensive technical support and after-sales service"
+      }
+    }
+  },
+  "products": {
+    "title": "Products & Services",
+    "description": "Explore our high-precision manufacturing solutions",
+    "categories": "Product Categories",
+    "allProducts": "All Products",
+    "specificationsLabel": "Technical Specifications",
+    "applications": "Application Scenarios",
+    "price": "Price",
+    "featured": "Featured Only",
+    "totalProducts": "{count} products total",
+    "filteredByCategory": "Filtered by category",
+    "selectedCategory": "Selected category",
+    "searchResultsFor": "Search results for: {query}",
+    "search": "Search products",
+    "noProductsFound": "No products found",
+    "noImage": "No image available",
+    "relatedProducts": "Related Products",
+    "back": "Back",
+    "imageGallery": "Image Gallery",
+    "imageGallerySelect": "Select from Gallery",
+    "selectFromGallery": "Select from Gallery",
+    "filterByType": "Filter by type",
+    "selectedCount": "Selected: {count}",
+    "noImagesFound": "No images found",
+    "specifications": {
+      "material": "Material",
+      "size": "Size",
+      "weight": "Weight",
+      "color": "Color"
+    },
+    "fileTypes": {
+      "image": "Image",
+      "video": "Video",
+      "document": "Document"
+    },
+    "setAsMain": "Set as Main",
+    "mainImage": "Main Image",
+    "viewByCategory": "By Category",
+    "viewAllProducts": "All Products",
+    "currentView": "View",
+    "products": "products",
+    "uncategorized": "Uncategorized",
+    "viewDetails": "View Details",
+    "contact": "Contact"
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Learn about our corporate culture and professional team",
+    "developmentHistory": "Development History",
+    "coreValues": "Core Values",
+    "team": "Team Showcase",
+    "certificates": "Certificates"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Professional consulting services available anytime",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "message": "Message Content",
+    "messagePlaceholder": "Please enter your message content, or auto-fill from shopping cart",
+    "submit": "Submit Message",
+    "success": "Message submitted successfully!",
+    "error": "Message submission failed, please try again"
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "description": "Sign in to your account",
+      "submit": "Login"
+    },
+    "register": {
+      "title": "Register",
+      "description": "Create new account",
+      "submit": "Register"
+    },
+    "username": "Username",
+    "usernameOrEmail": "Username or Email",
+    "usernameOrEmailPlaceholder": "Please enter username or email",
+    "email": "Email",
+    "emailPlaceholder": "Please enter email address",
+    "password": "Password",
+    "passwordPlaceholder": "Please enter password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Please enter password again",
+    "firstName": "First Name",
+    "firstNamePlaceholder": "Please enter your first name"
+  },
+  "user": {
+    "center": "User Center",
+    "menu": {
+      "profile": "Profile",
+      "security": "Account Security",
+      "messages": "My Messages",
+      "messageHistory": "Message History"
+    },
+    "roles": {
+      "superadmin": "Super Admin",
+      "editor": "Editor",
+      "customer": "Customer"
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Manage your personal information",
+      "avatar": "Avatar",
+      "username": "Username",
+      "email": "Email",
+      "phone": "Phone",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "company": "Company",
+      "save": "Save",
+      "reset": "Reset",
+      "updateSuccess": "Profile updated successfully",
+      "updateError": "Update failed"
+    },
+    "security": {
+      "title": "Account Security",
+      "description": "Manage your account security settings",
+      "password": {
+        "title": "Change Password",
+        "current": "Current Password",
+        "currentPlaceholder": "Please enter current password",
+        "new": "New Password",
+        "newPlaceholder": "Please enter new password",
+        "confirm": "Confirm Password",
+        "confirmPlaceholder": "Please enter new password again",
+        "change": "Change Password"
+      },
+      "sessions": {
+        "title": "Login Sessions",
+        "logout": "Logout",
+        "device": "Device",
+        "ipAddress": "IP Address",
+        "lastActivity": "Last Activity"
+      },
+      "twoFactor": {
+        "title": "Two-Factor Authentication",
+        "description": "Enable two-factor authentication to improve account security",
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      }
+    },
+    "messages": {
+      "title": "My Messages",
+      "description": "View and manage your messages",
+      "inbox": "Inbox",
+      "empty": "No messages yet",
+      "unread": "Unread",
+      "important": "Important",
+      "sent": "Sent",
+      "tabs": {
+        "all": "All",
+        "unread": "Unread",
+        "important": "Important",
+        "sent": "Sent"
+      }
+    },
+    "messageHistory": {
+      "title": "My Message History",
+      "description": "View all messages you have submitted",
+      "myMessages": "My Messages",
+      "empty": "You haven't submitted any messages yet",
+      "fetchError": "Failed to fetch message history",
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved", 
+        "rejected": "Rejected"
+      }
+    }
+  },
+  "common": {
+    "language": "Language",
+    "chinese": "Chinese",
+    "english": "English",
+    "german": "German",
+    "russian": "Russian",
+    "readMore": "Read More",
+    "loading": "Loading...",
+    "error": "Error",
+    "search": "Search",
+    "reset": "Reset",
+    "actions": "Actions",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "refresh": "Refresh",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "success": "Success",
+    "back": "Back",
+    "clear": "Clear",
+    "searchCategories": "Search categories...",
+    "noCategoriesFound": "No categories found",
+    "selectCategory": "Select category"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "notesPlaceholder": "Add notes (optional)",
+    "remove": "Remove",
+    "sendEmail": "Send Email",
+    "copyContent": "Copy Content",
+    "leaveMessage": "Leave Message",
+    "clearAll": "Clear All",
+    "addToCart": "Add to Cart",
+    "itemAdded": "Added to cart",
+    "viewCart": "View Cart",
+    "purchaseOrder": "Purchase Order",
+    "importCartItems": "Import Cart Items",
+    "importFile": "Import Purchase List File"
+  }
+}

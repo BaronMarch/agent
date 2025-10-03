@@ -1,0 +1,85 @@
+Watching for file changes with StatReloader
+[12/Sep/2025 10:01:40] "GET /api/products/ HTTP/1.1" 200 5428
+[12/Sep/2025 10:02:41] "GET /api/products/ HTTP/1.1" 200 5428
+[12/Sep/2025 10:02:41,308] - Broken pipe from ('127.0.0.1', 55125)
+[12/Sep/2025 10:02:41,308] - Broken pipe from ('127.0.0.1', 55128)
+[12/Sep/2025 10:02:41,308] - Broken pipe from ('127.0.0.1', 55127)
+[12/Sep/2025 10:02:41,308] - Broken pipe from ('127.0.0.1', 55130)
+[12/Sep/2025 10:02:41,308] - Broken pipe from ('127.0.0.1', 55129)
+[12/Sep/2025 10:03:56] "GET /admin/cms/media/ HTTP/1.1" 200 24876
+[12/Sep/2025 10:03:56] "GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/css/base.css HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/core/css/admin_custom.css HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/theme.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/css/dark_mode.css HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/css/changelists.css HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/css/responsive.css HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/jquery.init.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/core.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/urlify.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/actions.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/prepopulate.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/img/search.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/img/icon-yes.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+[12/Sep/2025 10:03:56] "GET /media/Special_Alloys/%E9%AB%98%E6%B8%A9%E5%90%88%E9%87%91_20250912_083616.jpg HTTP/1.1" 200 1388734
+[12/Sep/2025 10:03:56] "GET /media/gallery/20250912_083532.jpg HTTP/1.1" 200 1184626
+[12/Sep/2025 10:03:56] "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /media/media/pcb/%E6%9C%AA%E5%91%BD%E5%90%8D%E4%BA%A7%E5%93%81_00_20250910_031455.jpg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /static/admin/js/filters.js HTTP/1.1" 304 0
+[12/Sep/2025 10:03:56] "GET /media/stainless-steel/316%E4%B8%8D%E9%94%88%E9%92%A2_20250912_083415.jpg HTTP/1.1" 200 1264239
+[12/Sep/2025 10:03:57] "GET /media/pcb/%E6%9C%AA%E5%91%BD%E5%90%8D%E4%BA%A7%E5%93%81_00_20250912_083058.jpg HTTP/1.1" 200 1179279
+[12/Sep/2025 10:03:57] "GET /media/pcb/%E6%9C%AA%E5%91%BD%E5%90%8D%E4%BA%A7%E5%93%81_20250911_175821.jpg HTTP/1.1" 200 1800701
+[12/Sep/2025 10:03:57] "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:57] "GET /media/pcb/%E6%9C%AA%E5%91%BD%E5%90%8D%E4%BA%A7%E5%93%81_20250911_014237.jpg HTTP/1.1" 200 1913369
+[12/Sep/2025 10:03:57] "GET /static/admin/img/tooltag-add.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:57] "GET /static/admin/img/sorting-icons.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:57] "GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:03:57] "GET /media/media/gallery/20250909_221205.png HTTP/1.1" 200 4447937
+[12/Sep/2025 10:03:57] "GET /media/media/gallery/20250909_213714.png HTTP/1.1" 200 4361710
+Not Found: /favicon.ico
+[12/Sep/2025 10:03:57] "GET /favicon.ico HTTP/1.1" 404 2517
+[12/Sep/2025 10:04:12,754] - Broken pipe from ('127.0.0.1', 55290)
+[12/Sep/2025 10:04:12,754] - Broken pipe from ('127.0.0.1', 55295)
+[12/Sep/2025 10:04:21] "GET /api/products/ HTTP/1.1" 200 5428
+[12/Sep/2025 10:06:44] "GET /api/products/ HTTP/1.1" 200 5428
+[12/Sep/2025 10:07:26] "OPTIONS /api/products/ HTTP/1.1" 200 0
+[12/Sep/2025 10:12:58] "GET /api/products/ HTTP/1.1" 200 5428
+[12/Sep/2025 10:23:02] "GET /media/pcb/%E6%9C%AA%E5%91%BD%E5%90%8D%E4%BA%A7%E5%93%81_00_20250912_083058.jpg HTTP/1.1" 304 0
+[12/Sep/2025 10:23:02] "GET /media/gallery/20250912_083532.jpg HTTP/1.1" 304 0
+[12/Sep/2025 10:23:02] "GET /media/stainless-steel/316%E4%B8%8D%E9%94%88%E9%92%A2_20250912_083415.jpg HTTP/1.1" 304 0
+[12/Sep/2025 10:23:02] "GET /media/Special_Alloys/%E9%AB%98%E6%B8%A9%E5%90%88%E9%87%91_20250912_083616.jpg HTTP/1.1" 304 0
+[12/Sep/2025 10:28:55] "GET /admin/cms/product/ HTTP/1.1" 200 19418
+[12/Sep/2025 10:28:55] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+[12/Sep/2025 10:28:59] "GET /admin/cms/product/53/change/ HTTP/1.1" 200 29154
+[12/Sep/2025 10:28:59] "GET /static/admin/css/forms.css HTTP/1.1" 200 8525
+[12/Sep/2025 10:28:59] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+[12/Sep/2025 10:28:59] "GET /static/admin/js/prepopulate_init.js HTTP/1.1" 200 586
+[12/Sep/2025 10:28:59] "GET /static/admin/css/widgets.css HTTP/1.1" 200 11991
+[12/Sep/2025 10:28:59] "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 304 0
+[12/Sep/2025 10:28:59] "GET /static/admin/js/change_form.js HTTP/1.1" 200 606
+[12/Sep/2025 10:28:59] "GET /static/admin/img/icon-deletelink.svg HTTP/1.1" 200 392
+[12/Sep/2025 10:29:01] "GET /admin/cms/product/ HTTP/1.1" 200 19418
+[12/Sep/2025 10:29:02] "GET /admin/cms/product/2/change/ HTTP/1.1" 200 29127
+[12/Sep/2025 10:29:02] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+[12/Sep/2025 10:29:34] "POST /admin/cms/product/2/change/ HTTP/1.1" 302 0
+[12/Sep/2025 10:29:34] "GET /admin/cms/product/ HTTP/1.1" 200 19602
+[12/Sep/2025 10:29:34] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+[12/Sep/2025 10:30:33] "GET /admin/cms/product/44/change/ HTTP/1.1" 200 29168
+[12/Sep/2025 10:30:33] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+[12/Sep/2025 10:30:50] "POST /admin/cms/product/44/change/ HTTP/1.1" 302 0
+[12/Sep/2025 10:30:50] "GET /admin/cms/product/ HTTP/1.1" 200 19614
+[12/Sep/2025 10:30:50] "GET /admin/jsi18n/ HTTP/1.1" 200 9327
+Performing system checks...
+
+System check identified no issues (0 silenced).
+September 12, 2025 - 10:01:30
+Django version 5.2.6, using settings 'settings'
+Starting development server at http://127.0.0.1:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/

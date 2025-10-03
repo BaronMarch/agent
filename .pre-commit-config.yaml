@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-env-doc
+        name: Ensure docs/ENVIRONMENT.md matches backend/requirements.txt
+        entry: make check-env-doc
+        language: system
+        pass_filenames: false
+        always_run: true

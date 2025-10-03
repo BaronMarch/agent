@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Debug</title>
+    <script>
+        function checkAuth() {
+            // 检查localStorage
+            const token = localStorage.getItem('access_token');
+            const userData = localStorage.getItem('user_data');
+            
+            // 检查cookie
+            const cookies = document.cookie;
+            
+            // 显示结果
+            document.getElementById('token').textContent = token || 'null';
+            document.getElementById('userData').textContent = userData || 'null';
+            document.getElementById('cookies').textContent = cookies || 'no cookies';
+            
+            // 尝试调用API
+            fetch('http://localhost:8000/api/users/me/', {
+                credentials: 'include'
+            })
+            .then(response => {
+                document.getElementById('apiStatus').textContent = response.status;
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('apiResponse').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                document.getElementById('apiResponse').textContent = 'Error: ' + error.message;
+            });
+        }
+        
+        // 页面加载时检查
+        window.onload = checkAuth;
+    </script>
+</head>
+<body>
+    <h1>Authentication Debug</h1>
+    
+    <button onclick="checkAuth()">Refresh</button>
+    
+    <h2>LocalStorage</h2>
+    <p><strong>access_token:</strong> <span id="token"></span></p>
+    <p><strong>user_data:</strong> <span id="userData"></span></p>
+    
+    <h2>Cookies</h2>
+    <p><span id="cookies"></span></p>
+    
+    <h2>API Test</h2>
+    <p><strong>Status:</strong> <span id="apiStatus"></span></p>
+    <pre id="apiResponse"></pre>
+</body>
+</html>

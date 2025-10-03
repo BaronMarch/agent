@@ -1,0 +1,21 @@
+新留言通知 - {{ site_name }}
+
+您收到了一条新的留言：
+
+留言者: {{ message.name }}
+邮箱: {{ message.email }}
+{% if message.phone %}电话: {{ message.phone }}{% endif %}
+{% if message.company %}公司: {{ message.company }}{% endif %}
+
+留言内容:
+{{ message.content }}
+
+留言时间: {{ message.created_at|date:"Y年m月d日 H:i" }}
+IP地址: {{ message.ip_address }}
+
+请登录管理后台查看详情：
+http://localhost:8000/admin/cms/message/
+
+--
+这是一封自动发送的通知邮件，请勿直接回复。
+© 2025 {{ site_name }}. 保留所有权利。

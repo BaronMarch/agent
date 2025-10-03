@@ -1,0 +1,28 @@
+# 术语表（Glossary）
+
+- CMS（Content Management System）：内容管理系统
+- DRF（Django REST Framework）：Django 的 REST 接口框架
+- i18n（Internationalization）：国际化
+- L10n（Localization）：本地化
+- RBAC（Role-Based Access Control）：基于角色的访问控制
+- ADR（Architecture Decision Record）：架构决策记录
+- DDD（Domain-Driven Design）：领域驱动设计，强调以领域模型为核心指导系统分析与实现
+- 统一语言（Ubiquitous Language）：团队在领域内共享的一套术语与语义，用于保持业务与实现对齐
+- 限界上下文（Bounded Context）：围绕特定业务子域划定的边界，内部维持一致的模型与语言
+- 聚合（Aggregate）：由聚合根统一控制一致性的领域对象集合，例如 `Cart` 聚合包含多个购物车项
+- 聚合根（Aggregate Root）：聚合的对外入口，负责维护聚合内部不变量，例如 `Product`、`Cart`
+- 值对象（Value Object）：无全局标识、按值判等的领域元素，例如货币金额、语言配置
+- 领域服务（Domain Service）：跨实体/值对象的业务逻辑封装，如购物车合并策略
+- 应用服务（Application Service）：协调领域对象与外部接口的服务层，在本项目中对应 DRF `ViewSet`
+- 仓储（Repository）：封装持久化操作的接口，用于在应用层访问聚合根
+- 领域事件（Domain Event）：描述领域内发生的重要业务事实，例如 `CartSynchronized`
+- 上下文地图（Context Map）：描述各限界上下文之间依赖、协作关系的可视化模型
+- 反腐层（Anti-Corruption Layer）：用于在上下文之间转换模型、防止外部模型污染本地模型的适配层
+- 命令（Command）：对系统状态产生修改的操作，例如“将产品加入购物车”
+- 查询（Query）：只读取数据、不修改状态的操作，例如“查看产品详情”
+- Catalog（产品目录）：管理产品、分类、导入任务的上下文
+- Cart（采购清单）：管理用户购物车项、本地/远端同步的上下文
+- Communication（客户交流）：管理留言、用户消息、速率限制的上下文
+- Content（企业内容）：管理 CMS 页面、关于我们、联系信息的上下文
+- Media（多媒体资产）：管理文件上传、类型校验、访问权限的上下文
+- Identity（身份鉴权）：处理用户、会话、权限控制的上下文

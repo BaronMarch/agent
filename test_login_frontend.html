@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录错误测试</title>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007cba;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005a87;
+        }
+        .error-message {
+            color: #d32f2f;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: 4px;
+            display: none;
+        }
+        .success-message {
+            color: #388e3c;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e8f5e8;
+            border-radius: 4px;
+            display: none;
+        }
+        .test-buttons {
+            margin-top: 20px;
+        }
+        .test-buttons button {
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>登录错误测试页面</h1>
+    
+    <div class="form-group">
+        <label for="username">用户名或邮箱:</label>
+        <input type="text" id="username" placeholder="输入用户名或邮箱">
+    </div>
+    
+    <div class="form-group">
+        <label for="password">密码:</label>
+        <input type="password" id="password" placeholder="输入密码">
+    </div>
+    
+    <button onclick="testLogin()">测试登录</button>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+    
+    <div class="test-buttons">
+        <h3>快速测试场景:</h3>
+        <button onclick="testScenario('nonexistent', 'anypassword')">测试用户名不存在</button>
+        <button onclick="testScenario('superadmin', 'wrongpassword')">测试密码错误</button>
+        <button onclick="testScenario('nonexistent@email.com', 'anypassword')">测试邮箱不存在</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000';
+        
+        // 创建axios实例
+        const apiClient = axios.create({
+            baseURL: API_BASE_URL,
+            timeout: 10000,
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            withCredentials: true,
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+        }
+
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showError('请输入用户名和密码');
+                return;
+            }
+
+            try {
+                const response = await apiClient.post('/api/users/login/', {
+                    username: username,
+                    password: password
+                });
+                
+                showSuccess('登录成功！用户: ' + response.data.user.username);
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                let errorMessage = '登录失败';
+                
+                if (error.response) {
+                    const status = error.response.status;
+                    const errorData = error.response.data;
+                    
+                    if (status === 401) {
+                        if (errorData.error) {
+                            errorMessage = errorData.error;
+                        } else if (errorData.detail) {
+                            errorMessage = errorData.detail;
+                        }
+                    } else if (status === 400) {
+                        errorMessage = '请求格式错误';
+                    } else if (status === 500) {
+                        errorMessage = '服务器内部错误';
+                    }
+                } else if (error.request) {
+                    errorMessage = '网络连接失败，请检查网络';
+                } else {
+                    errorMessage = error.message || '登录失败';
+                }
+                
+                showError(errorMessage);
+            }
+        }
+
+        function testScenario(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            testLogin();
+        }
+    </script>
+</body>
+</html>

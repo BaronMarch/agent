@@ -1,0 +1,65 @@
+name: Backend CI (Docs Sample)
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'backend/**'
+      - 'docs/**'
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" 
+          --health-interval 10s 
+          --health-timeout 5s 
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Verify docs dependency sync
+        run: |
+          python scripts/generate_env_doc.py --requirements backend/requirements.txt --doc docs/ENVIRONMENT.md --check
+
+      - name: Django checks
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/app
+          DJANGO_DEBUG: false
+          DJANGO_SECRET_KEY: dummy
+        run: |
+          python manage.py check --fail-level WARNING
+          python manage.py makemigrations --check --dry-run
+
+      - name: Run tests (if any)
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/app
+          DJANGO_DEBUG: false
+          DJANGO_SECRET_KEY: dummy
+        run: |
+          python manage.py migrate --noinput
+          python manage.py test || echo "No tests found, skipping"

@@ -1,0 +1,136 @@
+{
+  "app": {
+    "title": "XXX Hochtechnologie Unternehmenswebsite",
+    "description": "Professioneller Anbieter von Hochpräzisionsfertigungslösungen"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "products": "Produkte & Dienstleistungen",
+    "about": "Über uns",
+    "contact": "Kontakt"
+  },
+  "home": {
+    "welcome": "Willkommen bei {company}",
+    "solutions": "Professionelle Fertigungslösungen",
+    "learnMore": "Mehr erfahren",
+    "exploreProducts": "Produkte erkunden",
+    "learnAboutUs": "Über uns erfahren",
+    "contactUs": "Kontaktieren Sie uns",
+    "carousel": {
+      "innovation": {
+        "title": "Innovative Präzisionsfertigung",
+        "description": "Professionelle CNC-Bearbeitung, PCB-Herstellung, Sondermaterialanpassung für Ihre Hochpräzisionsanforderungen"
+      },
+      "quality": {
+        "title": "Ausgezeichnete Qualitätssicherung", 
+        "description": "Strenges Qualitätskontrollsystem stellt sicher, dass jedes Produkt höchsten Standards entspricht"
+      },
+      "service": {
+        "title": "Globales Servicenetzwerk",
+        "description": "Schnelle Reaktionszeiten, pünktliche Lieferung, umfassende technische Unterstützung und After-Sales-Service"
+      }
+    }
+  },
+  "products": {
+    "title": "Produkte & Dienstleistungen",
+    "description": "Entdecken Sie unsere Hochpräzisionsfertigungslösungen",
+    "categories": "Produktkategorien",
+    "allProducts": "Alle Produkte",
+    "specificationsLabel": "Technische Spezifikationen",
+    "applications": "Anwendungsszenarien",
+    "price": "Preis",
+    "search": "Produkte suchen",
+    "featured": "Nur hervorgehobene",
+    "totalProducts": "{count} Produkte insgesamt",
+    "filteredByCategory": "Nach Kategorie gefiltert",
+    "selectedCategory": "Ausgewählte Kategorie",
+    "searchResultsFor": "Suchergebnisse für: {query}",
+    "noProductsFound": "Keine Produkte gefunden"
+  },
+  "about": {
+    "title": "Über uns",
+    "description": "Erfahren Sie mehr über unsere Unternehmenskultur und unser professionelles Team",
+    "developmentHistory": "Entwicklungsgeschichte",
+    "coreValues": "Kernwerte",
+    "team": "Teamvorstellung",
+    "certificates": "Zertifikate"
+  },
+  "contact": {
+    "title": "Kontaktieren Sie uns",
+    "description": "Jederzeit professionelle Beratungsdienstleistungen verfügbar",
+    "name": "Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "company": "Firma",
+    "message": "Inhalt",
+    "messagePlaceholder": "Bitte geben Sie Ihre Nachricht ein oder automatisch aus dem Warenkorb füllen",
+    "submit": "Nachricht senden",
+    "success": "Nachricht erfolgreich übermittelt!",
+    "error": "Nachrichtenübermittlung fehlgeschlagen, bitte versuchen Sie es erneut"
+  },
+  "common": {
+    "language": "Sprache",
+    "chinese": "Chinesisch",
+    "english": "Englisch",
+    "german": "Deutsch",
+    "russian": "Russisch",
+    "readMore": "Mehr lesen",
+    "loading": "Wird geladen...",
+    "error": "Fehler",
+    "search": "Suchen",
+    "reset": "Zurücksetzen",
+    "actions": "Aktionen",
+    "view": "Ansehen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "refresh": "Aktualisieren",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "success": "Erfolg",
+    "back": "Zurück",
+    "clear": "Löschen",
+    "searchCategories": "Kategorien suchen...",
+    "noCategoriesFound": "Keine Kategorien gefunden",
+    "selectCategory": "Kategorie auswählen"
+  },
+  "cart": {
+    "title": "Einkaufswagen",
+    "empty": "Ihr Warenkorb ist leer",
+    "notesPlaceholder": "Notizen hinzufügen (optional)",
+    "remove": "Entfernen",
+    "sendEmail": "E-Mail senden",
+    "copyContent": "Inhalt kopieren",
+    "leaveMessage": "Nachricht hinterlassen",
+    "clearAll": "Alles löschen",
+    "addToCart": "In den Warenkorb",
+    "itemAdded": "Zum Warenkorb hinzugefügt",
+    "viewCart": "Warenkorb ansehen",
+    "purchaseOrder": "Bestellung",
+    "importCartItems": "Warenkorb importieren",
+    "importFile": "Bestellliste importieren"
+  },
+  "auth": {
+    "login": {
+      "title": "Anmelden",
+      "description": "Melden Sie sich in Ihrem Konto an",
+      "submit": "Anmelden"
+    },
+    "register": {
+      "title": "Registrieren",
+      "description": "Neues Konto erstellen",
+      "submit": "Registrieren"
+    },
+    "username": "Benutzername",
+    "usernameOrEmail": "Benutzername oder E-Mail",
+    "usernameOrEmailPlaceholder": "Bitte geben Sie Benutzername oder E-Mail ein",
+    "email": "E-Mail",
+    "emailPlaceholder": "Bitte geben Sie E-Mail-Adresse ein",
+    "password": "Passwort",
+    "passwordPlaceholder": "Bitte geben Sie Passwort ein",
+    "confirmPassword": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Bitte geben Sie Passwort erneut ein",
+    "firstName": "Vorname",
+    "firstNamePlaceholder": "Bitte geben Sie Ihren Vornamen ein"
+  }
+}
