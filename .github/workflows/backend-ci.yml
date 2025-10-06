@@ -1,0 +1,76 @@
+name: Backend CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SETTINGS_MODULE: backend.settings
+      PYTHONPATH: backend
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: linden
+          POSTGRES_USER: linden
+          POSTGRES_PASSWORD: linden
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U linden"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('backend/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Generate environment documentation (check mode)
+        run: |
+          python scripts/generate_env_doc.py --requirements backend/requirements.txt --doc docs/ENVIRONMENT.md --check
+
+      - name: Django system check
+        working-directory: backend
+        run: |
+          python manage.py check
+
+      - name: Apply migrations
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://linden:linden@localhost:5432/linden
+        run: |
+          python manage.py migrate --noinput
+
+      - name: Run backend tests
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://linden:linden@localhost:5432/linden
+        run: |
+          python manage.py test

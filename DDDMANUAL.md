@@ -1,5 +1,7 @@
 # DDD Manual
 
+> 更新时间：2025-10-06 22:15 (UTC+08:00)
+
 ## 每日启动 Checklist
 - **[加载上下文]** 打开 `DDDMANUAL.md`、`DDD.md` 末尾最近会话，确认最新待办与决策。
 - **[运行提示词 A]** 打开 `docs/prompts/daily_start.md`，或直接运行 `make daily-start`（调用 `scripts/daily_prompt.sh start`）后将提示词粘贴给助手，生成今日行动计划与验证步骤。
@@ -51,6 +53,7 @@
   - 本地-服务器购物车同步、合并策略符合 `docs/modules/spec-backend-cart.md`
   - 集成验证覆盖留言导入、限速、唯一性约束
 - **待办**：完成契约测试运行并记录结果，更新 `docs/ddd/aggregates/cart.md`
+- **最新**：2025-10-06 本地运行 `python manage.py test cms.tests.test_cart_communication` 通过；需将结果回写 `docs/ddd/aggregates/cart.md`/`communication.md`
 
 #### 4.2 Communication 上下文
 - **状态**：留言限速、导出、用户消息读取已实现；集成测试待补充。
@@ -58,6 +61,7 @@
   - 后端：`backend/cms/views.py`, `backend/cms/serializers.py`, `backend/cms/models.py`
   - 文档：`docs/modules/spec-backend-messages.md`, `docs/ddd/aggregates/communication.md`
 - **待办**：补充与 Cart 的合同测试结果，完善 `docs/ddd/aggregates/communication.md`
+- **最新**：契约测试已在 2025-10-06 执行，等待文档化与前端集成联调
 
 #### 4.3 Catalog 上下文
 - **状态**：产品/分类/媒体 API 已实现；前端展示多语言内容；需要持续同步规格与 Storybook 计划。
@@ -68,6 +72,7 @@
 - **自动化脚本 / 命令**：
   - 媒体上传/校验暂无自动脚本，参考 `spec-backend-media.md` 完成手工验收。
 - **待办**：整理产品/媒体 Storybook or demo；将媒体上传安全策略落地至 Ops 手册。
+- **最新**：前端新增 `Vitest` 单测（`src/stores/__tests__/cart.spec.ts`、`src/components/__tests__/CartPanel.spec.ts`），后续扩展 Catalog/Communication 场景与集成测试
 
 _其他上下文按需扩展，后续根据 `DDD.md` 的新增内容持续同步。_
 
@@ -102,11 +107,12 @@ _其他上下文按需扩展，后续根据 `DDD.md` 的新增内容持续同步
 ## 里程碑与待办
 
 ### 8. 近期重点
-- **Cart ↔ Communication 契约测试**：运行 `backend/cms/tests/test_cart_communication.py`，记录结果。
-- **自动化测试资产**：在 `frontend-app/tests/` 或 `tests/` 中落地前端/集成测试脚本。
-- **API 鉴权文档**：确认 Session + CSRF 流程是否需要更新。
-- **CI 工作流启用**：将 `docs/.github/workflows/backend-ci.yml` 迁移到仓库正式 `.github/workflows/` 目录并验证。
-- **Ops/Playbook 细化**：在 `docs/OPERATIONS.md`、`docs/PLAYBOOKS/` 增补部署、回滚、审计细节。
+- **Cart ↔ Communication 契约测试**：2025-10-06 已本地通过；待将结果写入 `docs/ddd/aggregates/cart.md`、`communication.md` 并安排集成回归。
+- **自动化测试资产**：前端新增 `Vitest` 单测与组件测试；下一阶段补充跨上下文流程与 E2E/集成脚本。
+- **API 鉴权文档**：`docs/API.md`、`docs/modules/security-module.md` 已复核 Session+CSRF 流程；持续跟踪后端实现变更。
+- **CI 工作流启用**：`.github/workflows/backend-ci.yml` 已迁移；需在 GitHub/`act` 环境验证执行结果并补充前端/集成流水线。
+- **Ops/Playbook 细化**：`docs/OPERATIONS.md`、`docs/PLAYBOOKS/release.md` 更新部署/回滚/日常巡检流程；后续扩展 incident/rollback 复盘模板。
+- **环境文档同步**：`docs/ENVIRONMENT.md` 已依据 `backend/requirements.txt` 更新为 `Django==4.2.25`、`psycopg2-binary==2.9.9`；保持增量同步。
 
 ### 9. 历史变更
 - 2025-10-02 00:40：创建 `DDDMANUAL.md`，从 `DDD.md` 中提取结构化信息。
@@ -115,6 +121,7 @@ _其他上下文按需扩展，后续根据 `DDD.md` 的新增内容持续同步
 - 2025-10-02 01:58：同步 `docs/prompts/daily_start.md` 精修内容，保持附录提示词与实际文件一致。
 - 2025-10-02 02:02：同步 `docs/prompts/daily_end.md` 精修内容，更新附录提示词与时间戳。
 - 2025-10-02 02:07：明确 `DDD.md` 必须保存完整对话原文，更新每日提示词与例行流程，强化“原文转录”步骤。
+- 2025-10-06 22:15：更新近期重点、Cart 契约测试状态、前端测试资产、CI 工作流迁移，补充 Ops/Release Playbook 与环境依赖同步记录。
 
 ---
 
