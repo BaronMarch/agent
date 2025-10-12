@@ -1,22 +1,23 @@
 # DDD Manual
 
-> 更新时间：2025-10-12 20:33 (UTC+08:00)
+> 更新时间：2025-10-13 00:25 (UTC+08:00)
 
 ## 每日启动 Checklist
-- **[加载上下文]** 打开 `DDDMANUAL.md`、`DDD.md` 末尾最近会话，确认最新待办与决策。
-- **[运行提示词 A]** 打开 `docs/prompts/daily_start.md`，或直接运行 `make daily-start`（调用 `scripts/daily_prompt.sh start`）后将提示词粘贴给助手，生成今日行动计划与验证步骤。
-- **[准备环境]** 根据计划检查虚拟环境、依赖、服务是否就绪（如激活 `backend/.venv`、启动前端/后端）。如虚拟环境已存在，直接执行 `source backend/.venv/bin/activate` 并在依赖更新时运行 `pip install -r backend/requirements.txt`。
+ - **[加载上下文]** 打开 `DDDMANUAL.md`、`DDD.md` 末尾最近会话，确认最新待办与决策。
+ - **[运行提示词 A]** 打开 `docs/prompts/daily_start.md`，或直接运行 `make daily-start`（调用 `scripts/daily_prompt.sh start`）后将提示词粘贴给助手，生成今日行动计划与验证步骤。亦可使用 `make dsc` 一键复制提示词到剪贴板（等价于 `./scripts/daily_prompt.sh start --copy`）。
+ - **[准备环境]** 根据计划检查虚拟环境、依赖、服务是否就绪（如激活 `backend/.venv`、启动前端/后端）。如虚拟环境已存在，直接执行 `source backend/.venv/bin/activate` 并在依赖更新时运行 `pip install -r backend/requirements.txt`。
 - **[原文记录计划]** 在对话开始前确定“原文转录”策略：保证每一句用户与助手对话都能完整复制，禁止摘要或遗漏。
 
 ## 每日收工 Routine
-- **[每日收工提示词 B]** 打开 `docs/prompts/daily_end.md`，或运行 `make daily-end`（调用 `scripts/daily_prompt.sh end`）获取提示词，粘贴给助手后逐条写入本次对话的完整原文、命令和记录，将 `DDD.md` 文末追加更新并同步 `DDDMANUAL.md`（更新时间戳、近期重点、历史变更）。
-- **[记录执行结果]** 将执行结果、遇到的问题、解决方案、新的待办项完整写入 `DDD.md`，确保可追溯。
-- **[同日分段编号]** 如当日新增多段会话记录，在 `DDD.md` 中使用 `## <日期> 对话 #<序号>` 标题格式区分多个上下文。
+ - **[每日收工提示词 B]** 打开 `docs/prompts/daily_end.md`，或运行 `make daily-end`（调用 `scripts/daily_prompt.sh end`）获取提示词，粘贴给助手后逐条写入本次对话的完整原文、命令和记录，将 `DDD.md` 文末追加更新并同步 `DDDMANUAL.md`（更新时间戳、近期重点、历史变更）。亦可使用 `make dec` 一键复制提示词（等价于 `./scripts/daily_prompt.sh end --copy`）。
+ - **[记录执行结果]** 将执行结果、遇到的问题、解决方案、新的待办项完整写入 `DDD.md`，确保可追溯。
+ - **[同日分段编号]** 如当日新增多段会话记录，在 `DDD.md` 中使用 `## <日期> 对话 #<序号>` 标题格式区分多个上下文。
 1. [项目蓝图](#项目蓝图)
 2. [执行手册](#执行手册)
 3. [运维与验收](#运维与验收)
 4. [里程碑与待办](#里程碑与待办)
 5. [附录](#附录)
+{{ ... }}
 ---
 
 ## 项目蓝图
