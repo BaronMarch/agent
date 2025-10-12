@@ -177,12 +177,26 @@ def menu_mode(cmds: list, date_str: str) -> int:
     - Run selected command and show summary
     """
     filtered = list(cmds)
+    group_filter = None
     while True:
         os.system("" if os.name == "nt" else "clear")
         print("=== Automation Console — Menu ===")
-        print("f <kw>: filter  |  v <idx>: view  |  r <idx>: run  |  q: quit")
+        print("f <kw>: filter  |  g <Group>: filter by group  |  gf: clear group  |  v <idx>: view  |  r <idx>: run  |  q: quit")
         print("---------------------------------")
-        for i, c in enumerate(filtered):
+        # Compute grouping
+        def match_group(c):
+            if not group_filter:
+                return True
+            return str(c.get('group', '')).lower() == str(group_filter).lower()
+
+        visible = [c for c in filtered if match_group(c)]
+        # Show groups header
+        current_group = None
+        for i, c in enumerate(visible):
+            grp = c.get('group', 'General')
+            if grp != current_group:
+                current_group = grp
+                print(f"\n# {current_group}")
             print(f"[{i}] {c.get('id')}\t{c.get('name','')}\t{c.get('desc','')}")
         try:
             cmdline = input("\n> ").strip()
@@ -197,6 +211,12 @@ def menu_mode(cmds: list, date_str: str) -> int:
             kw = cmdline[2:].strip().lower()
             filtered = [c for c in cmds if kw in json.dumps(c, ensure_ascii=False).lower()]
             continue
+        if cmdline == "gf":
+            group_filter = None
+            continue
+        if cmdline.startswith("g "):
+            group_filter = cmdline[2:].strip()
+            continue
         if cmdline.startswith("v ") or cmdline.startswith("r "):
             action = cmdline[0]
             try:
@@ -205,11 +225,11 @@ def menu_mode(cmds: list, date_str: str) -> int:
                 print("Invalid index. Press Enter...")
                 input()
                 continue
-            if not (0 <= idx < len(filtered)):
+            if not (0 <= idx < len(visible)):
                 print("Index out of range. Press Enter...")
                 input()
                 continue
-            target = filtered[idx]
+            target = visible[idx]
             if action == "v":
                 print("\n--- Command Detail ---")
                 print(json.dumps(target, ensure_ascii=False, indent=2))
