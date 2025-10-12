@@ -9,15 +9,84 @@ from django.utils import timezone
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.conf import settings
-from .models import Page, ProductCategory, Product, Message, About, Media, ContactInfo, Cart
 from django.db import models
-from .serializers import PageSerializer, ProductCategorySerializer, ProductSerializer, MessageSerializer, AboutSerializer, MediaSerializer, ContactInfoSerializer, CartSerializer, UserMessageSerializer
+
+from .models import Page, ProductCategory, Product, Message, About, Media, ContactInfo, Cart, ContentStatus
+from .permissions import IsContentEditor, IsContentPublisher, IsContentReviewer
+from .serializers import (
+    PageSerializer,
+    ProductCategorySerializer,
+    ProductSerializer,
+    MessageSerializer,
+    AboutSerializer,
+    MediaSerializer,
+    ContactInfoSerializer,
+    CartSerializer,
+    UserMessageSerializer,
+)
+from .services import (
+    WorkflowContext,
+    approve_content,
+    archive_content,
+    contact_info_changed,
+    publish_content,
+    reject_content,
+    submit_for_review,
+)
 
 class PageViewSet(viewsets.ModelViewSet):
     queryset = Page.objects.filter(is_published=True)
     serializer_class = PageSerializer
     permission_classes = [permissions.AllowAny]
     lookup_field = 'slug'
+
+
+class AdminPageViewSet(viewsets.ModelViewSet):
+    queryset = Page.objects.all()
+    serializer_class = PageSerializer
+    permission_classes = [permissions.IsAuthenticated, IsContentEditor]
+
+    def get_permissions(self):
+        if self.action in {"approve", "reject"}:
+            permission_classes = [permissions.IsAuthenticated, IsContentReviewer]
+        elif self.action in {"publish", "archive"}:
+            permission_classes = [permissions.IsAuthenticated, IsContentPublisher]
+        else:
+            permission_classes = [permissions.IsAuthenticated, IsContentEditor]
+        return [permission() for permission in permission_classes]
+
+    def perform_create(self, serializer):
+        serializer.save(status='draft', submitted_by=self.request.user)
+
+    @action(detail=True, methods=['post'])
+    def submit(self, request, pk=None):
+        page = self.get_object()
+        submit_for_review(WorkflowContext(content=page, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(PageSerializer(page).data)
+
+    @action(detail=True, methods=['post'])
+    def approve(self, request, pk=None):
+        page = self.get_object()
+        approve_content(WorkflowContext(content=page, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(PageSerializer(page).data)
+
+    @action(detail=True, methods=['post'])
+    def reject(self, request, pk=None):
+        page = self.get_object()
+        reject_content(WorkflowContext(content=page, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(PageSerializer(page).data)
+
+    @action(detail=True, methods=['post'])
+    def publish(self, request, pk=None):
+        page = self.get_object()
+        publish_content(WorkflowContext(content=page, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(PageSerializer(page).data)
+
+    @action(detail=True, methods=['post'])
+    def archive(self, request, pk=None):
+        page = self.get_object()
+        archive_content(WorkflowContext(content=page, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(PageSerializer(page).data)
 
 class ProductCategoryViewSet(viewsets.ModelViewSet):
     queryset = ProductCategory.objects.filter(is_active=True)
@@ -391,6 +460,54 @@ class AboutViewSet(viewsets.ModelViewSet):
     serializer_class = AboutSerializer
     permission_classes = [permissions.AllowAny]
 
+
+class AdminAboutViewSet(viewsets.ModelViewSet):
+    queryset = About.objects.all()
+    serializer_class = AboutSerializer
+    permission_classes = [permissions.IsAuthenticated, IsContentEditor]
+
+    def get_permissions(self):
+        if self.action in {"approve", "reject"}:
+            permission_classes = [permissions.IsAuthenticated, IsContentReviewer]
+        elif self.action in {"publish", "archive"}:
+            permission_classes = [permissions.IsAuthenticated, IsContentPublisher]
+        else:
+            permission_classes = [permissions.IsAuthenticated, IsContentEditor]
+        return [permission() for permission in permission_classes]
+
+    def perform_create(self, serializer):
+        serializer.save(status='draft', submitted_by=self.request.user)
+
+    @action(detail=True, methods=['post'])
+    def submit(self, request, pk=None):
+        content = self.get_object()
+        submit_for_review(WorkflowContext(content=content, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(AboutSerializer(content).data)
+
+    @action(detail=True, methods=['post'])
+    def approve(self, request, pk=None):
+        content = self.get_object()
+        approve_content(WorkflowContext(content=content, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(AboutSerializer(content).data)
+
+    @action(detail=True, methods=['post'])
+    def reject(self, request, pk=None):
+        content = self.get_object()
+        reject_content(WorkflowContext(content=content, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(AboutSerializer(content).data)
+
+    @action(detail=True, methods=['post'])
+    def publish(self, request, pk=None):
+        content = self.get_object()
+        publish_content(WorkflowContext(content=content, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(AboutSerializer(content).data)
+
+    @action(detail=True, methods=['post'])
+    def archive(self, request, pk=None):
+        content = self.get_object()
+        archive_content(WorkflowContext(content=content, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(AboutSerializer(content).data)
+
 class MediaViewSet(viewsets.ModelViewSet):
     queryset = Media.objects.all()
     serializer_class = MediaSerializer
@@ -450,6 +567,63 @@ class ContactInfoViewSet(viewsets.ModelViewSet):
     queryset = ContactInfo.objects.filter(is_active=True)
     serializer_class = ContactInfoSerializer
     permission_classes = [permissions.AllowAny]
+
+
+class AdminContactInfoViewSet(viewsets.ModelViewSet):
+    queryset = ContactInfo.objects.all()
+    serializer_class = ContactInfoSerializer
+    permission_classes = [permissions.IsAuthenticated, IsContentEditor]
+
+    def get_permissions(self):
+        if self.action in {"approve", "reject"}:
+            permission_classes = [permissions.IsAuthenticated, IsContentReviewer]
+        elif self.action in {"publish", "archive"}:
+            permission_classes = [permissions.IsAuthenticated, IsContentPublisher]
+        else:
+            permission_classes = [permissions.IsAuthenticated, IsContentEditor]
+        return [permission() for permission in permission_classes]
+
+    def perform_create(self, serializer):
+        serializer.save(status='draft', submitted_by=self.request.user)
+
+    def perform_update(self, serializer):
+        changed_fields = list(serializer.validated_data.keys())
+        info = serializer.save()
+        if info.status == ContentStatus.PUBLISHED:
+            notes = ",".join(changed_fields)
+            contact_info_changed(WorkflowContext(content=info, actor=self.request.user, notes=notes))
+
+    @action(detail=True, methods=['post'])
+    def submit(self, request, pk=None):
+        info = self.get_object()
+        submit_for_review(WorkflowContext(content=info, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(ContactInfoSerializer(info).data)
+
+    @action(detail=True, methods=['post'])
+    def approve(self, request, pk=None):
+        info = self.get_object()
+        approve_content(WorkflowContext(content=info, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(ContactInfoSerializer(info).data)
+
+    @action(detail=True, methods=['post'])
+    def reject(self, request, pk=None):
+        info = self.get_object()
+        reject_content(WorkflowContext(content=info, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(ContactInfoSerializer(info).data)
+
+    @action(detail=True, methods=['post'])
+    def publish(self, request, pk=None):
+        info = self.get_object()
+        publish_context = WorkflowContext(content=info, actor=request.user, notes=request.data.get('notes', ''))
+        publish_content(publish_context)
+        contact_info_changed(publish_context)
+        return Response(ContactInfoSerializer(info).data)
+
+    @action(detail=True, methods=['post'])
+    def archive(self, request, pk=None):
+        info = self.get_object()
+        archive_content(WorkflowContext(content=info, actor=request.user, notes=request.data.get('notes', '')))
+        return Response(ContactInfoSerializer(info).data)
 
 
 class CartViewSet(viewsets.ModelViewSet):

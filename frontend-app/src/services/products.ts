@@ -15,12 +15,12 @@ export interface Product {
   slug: string
   description_zh: string
   description_en: string
-  description_de: string
-  description_ru: string
+  description_de?: string
+  description_ru?: string
   specifications_zh: string
   specifications_en: string
-  specifications_de: string
-  specifications_ru: string
+  specifications_de?: string
+  specifications_ru?: string
   main_image?: number
   main_image_data?: ProductImage
   gallery_images?: ProductImage[]
@@ -32,6 +32,10 @@ export interface Product {
   category_name: string
   created_at: string
   updated_at: string
+  application_scenarios_zh?: string
+  application_scenarios_en?: string
+  application_scenarios_de?: string
+  application_scenarios_ru?: string
 }
 
 export interface ProductCategory {

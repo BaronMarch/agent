@@ -143,7 +143,7 @@ const toggleExpand = (messageId: number) => {
   }
 }
 
-const replyMessage = (message: UserMessage) => {
+const replyMessage = (_message: UserMessage) => {
   ElMessage.info('回复功能开发中...')
 }
 

@@ -79,13 +79,16 @@ describe('CartPanel.vue', () => {
         plugins: [pinia],
         stubs: {
           'el-button': {
-            template: '<button><slot /></button>'
+            template: '<button v-bind="$attrs"><slot /></button>'
           },
           'el-icon': {
             template: '<span><slot /></span>'
           },
           'el-input': {
-            template: '<input />'
+            inheritAttrs: false,
+            props: ['modelValue', 'placeholder'],
+            emits: ['update:modelValue', 'change'],
+            template: '<input :value="modelValue" :placeholder="placeholder" @input="$emit(\'update:modelValue\', $event.target.value)" @change="$emit(\'change\', $event.target.value)" />'
           }
         },
         mocks: {

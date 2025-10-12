@@ -12,20 +12,20 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const router = useRouter()
 const testResult = ref('')
 
 const testRouter = () => {
-  testResult.value = {
+  const result = {
     currentPath: route.path,
     currentName: route.name,
     params: route.params,
     query: route.query,
     fullPath: route.fullPath
   }
+  testResult.value = JSON.stringify(result, null, 2)
 }
 </script>
 

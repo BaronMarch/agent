@@ -73,10 +73,51 @@
 - **被谁依赖**：前端联系表单、用户中心消息页、运维导出流程。
 
 ## 10. 测试与验收清单
-- 单元测试：留言创建限速、字段校验；状态切换与标记重要；导出包含正确列。
-- 契约测试：`POST /api/messages/`、`GET /api/messages/export_messages/`、`GET /api/user-messages/`、`GET /api/user-messages/unread_count/`。
-- 集成测试：购物车导入到留言；多语言错误信息；匿名 vs 登录用户提交流程。
-- 回归测试：限速开关、日志记录与通知边界。
+- **单元测试**：留言创建限速、字段校验；状态切换与标记重要；导出包含正确列。
+- **契约测试**：
+  - `backend/cms/tests/test_cart_communication.py::CartCommunicationContractTests`（购物车同步 + 留言生成全流程），2025-10-09 以 `./.venv/bin/python manage.py test cms.tests.test_cart_communication` 通过；验证购物车条目提交后生成留言草稿、速率限制、字段映射。
+  - API 覆盖：`POST /api/cart/sync_from_local/`、`GET /api/cart/`、`POST /api/messages/`；与 `docs/ddd/aggregates/cart.md` 契约测试段同步维护。
+  - 常规接口契约：`POST /api/messages/`、`GET /api/messages/export_messages/`、`GET /api/user-messages/`、`GET /api/user-messages/unread_count/`。
+- **契约测试执行步骤**：
+  1. 激活虚拟环境：`source backend/.venv/bin/activate`；确保依赖与数据库已初始化。
+  2. 运行命令：
+     ```bash
+     cd backend
+     ./.venv/bin/python manage.py test cms.tests.test_cart_communication
+     ```
+     期望输出：`Ran 1 test in ... OK`。
+  3. 手动验证 API（需登录 Session）：
+     - `POST /api/cart/sync_from_local/`，请求体同 `docs/ddd/aggregates/cart.md` 示例，预期返回 `201 Created`。
+     - `POST /api/messages/`，示例：
+       ```json
+       {
+         "name": "测试采购用户",
+         "email": "buyer@example.com",
+         "content": "尊敬的销售团队:\n\n请基于采购清单提供报价:\n- 产品: 高压球阀\n- 数量: 3\n- 备注: 急需报价"
+       }
+       ```
+       预期 `201 Created`，响应含留言 ID 与内容。
+  4. 校验数据库：`Message.objects.latest("created_at")` 包含购物车产品信息；重复同步购物车后 `Cart` 不出现重复记录。
+- **终端输出记录（2025-10-09）**：
+  ```text
+  Creating test database for alias 'default'...
+  System check identified no issues (0 silenced).
+  Ran 1 test in 0.57s
+  
+  OK
+  Destroying test database for alias 'default'...
+  ```
+  - 输出时间：2025-10-09 23:29（UTC+08:00），与 `docs/ddd/aggregates/cart.md` 记录一致。
+  - 运行环境：`backend/.venv`，SQLite 测试数据库。
+- **截图说明**：
+  - 同步使用 `cart-communication-contract-20251010.png`；![Cart ↔ Communication 契约测试输出](docs/assets/cart-communication-contract-20251010.png)![cart-communication-contract-20251010](/Users/mini/projects/cli/lindencli/docs/assets/cart-communication-contract-20251010.png)若更新截图，请同时在此处和 `docs/ddd/aggregates/cart.md` 记录新的文件名与时间。
+  - 截图需包含命令、输出与 `OK` 行，辅助确认运行上下文。
+- **契约测试覆盖场景**：
+  - 登录用户购物车同步至留言的正向流程。
+  - 留言内容自动拼接购物车详情，满足售前沟通需求。
+  - 同一产品重复同步保持幂等，防止重复条目。
+- **集成测试**：购物车导入到留言；多语言错误信息；匿名 vs 登录用户提交流程。
+- **回归测试**：限速开关、日志记录与通知边界。
 
 ## 11. 重构行动项
 - 拆分 `communication/` 子模块，创建 `services.py`、`repositories.py`、`events.py`，减少 `ViewSet` 复杂度。

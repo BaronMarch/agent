@@ -63,10 +63,63 @@
 - **被谁依赖**：前端产品页、Contact 页面、消息导出流程。
 
 ## 10. 测试与验收清单
-- 单元测试：`CartSyncService` 覆盖清空重建、忽略非法产品、事务回滚。
-- 契约测试：`POST /api/cart/sync_from_local/`、`GET /api/cart/merge_with_local/` 的请求/响应契约；与前端 store 的集成；新增 `backend/cms/tests/test_cart_communication.py::CartCommunicationContractTests` 验证购物车同步后生成留言的契约（当前因本地环境缺少 Django 运行时未能执行，通过前述测试运行后需在此记录结果状态）。
-- 集成测试：登录/未登录状态下的合并策略；多用户隔离；空态与错误分支。
-- 回归测试：与 `Communication` 导入流程、`Contact.vue` 表单的联动。
+- **单元测试**：`CartSyncService` 覆盖清空重建、忽略非法产品、事务回滚。
+- **契约测试**：
+  - `backend/cms/tests/test_cart_communication.py::CartCommunicationContractTests`（`GET /api/cart/`, `POST /api/cart/sync_from_local/`, `POST /api/messages/` 联动），2025-10-09 以 `./.venv/bin/python manage.py test cms.tests.test_cart_communication` 通过；校验购物车同步后自动生成留言草稿、速率限制与数据一致性。
+  - 文档对齐：本节与 `docs/ddd/aggregates/communication.md` “契约测试” 子段保持同步维护。
+- **契约测试执行步骤**：
+  1. 激活虚拟环境：`source backend/.venv/bin/activate`（如未建立则先执行 `python3 -m venv backend/.venv && source backend/.venv/bin/activate && pip install -r backend/requirements.txt`）。
+  2. 运行命令：
+     ```bash
+     cd backend
+     ./.venv/bin/python manage.py test cms.tests.test_cart_communication
+     ```
+     期望输出：`Ran 1 test in ... OK`。
+  3. 若需单独复现 API 流程，可使用下述序列（需登录 Session）：
+     - `POST /api/cart/sync_from_local/`
+       ```json
+       {
+         "items": [
+           {
+             "product": {"id": <product_id>},
+             "quantity": 3,
+             "notes": "急需报价"
+           }
+         ]
+       }
+       ```
+       预期返回 `201 Created`，响应列表包含同步的购物车项。
+     - `POST /api/messages/`
+       ```json
+       {
+         "name": "测试采购用户",
+         "email": "buyer@example.com",
+         "content": "尊敬的销售团队:\n\n请基于采购清单提供报价..."
+       }
+       ```
+       预期返回 `201 Created`，消息内容包含购物车产品名称、数量、备注。
+  4. 重复调用 `POST /api/cart/sync_from_local/` 验证购物车唯一性，`Cart.objects.filter(user, product).count()` 应始终为 1。
+- **终端输出记录（2025-10-09）**：
+  ```text
+  Creating test database for alias 'default'...
+  System check identified no issues (0 silenced).
+  Ran 1 test in 0.57s
+  
+  OK
+  Destroying test database for alias 'default'...
+  ```
+  - 输出时间：2025-10-09 23:29（UTC+08:00）。
+  - 运行环境：`backend/.venv` 激活状态，SQLite 测试数据库。
+- **截图说明**：
+  - 文件：`docs/assets/cart-communication-contract-20251010.png`![Cart ↔ Communication 契约测试输出](docs/assets/cart-communication-contract-20251010.png)![cart-communication-contract-20251010](/Users/mini/projects/cli/lindencli/docs/assets/cart-communication-contract-20251010.png)（展示上述终端输出；若文件缺失，请按本段步骤补拍并覆盖保存)。
+  - 要点：包含命令、成功断言、`Ran 1 test in ... OK` 行；建议同时截取命令提示符以标注运行目录。
+  - 维护：新一次契约测试运行后，请更新截图并在此处附上新的运行时间。
+- **契约测试覆盖场景**：
+  - 登录用户同步购物车 → 服务器持久化成功。
+  - 留言生成包含购物车产品详情并自动关联用户。
+  - 再次同步时不产生重复记录，确保幂等性。
+- **集成测试**：登录/未登录状态下的合并策略；多用户隔离；空态与错误分支。
+- **回归测试**：与 `Communication` 导入流程、`Contact.vue` 表单的联动。
 
 ## 11. 重构行动项
 - 在 `backend/` 下拆出 `cart/` 模块，封装模型、序列化器、领域服务与仓储，实现分层清晰。

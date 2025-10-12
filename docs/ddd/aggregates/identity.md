@@ -79,6 +79,16 @@
 - 契约测试：`POST /api/users/login/`、`POST /api/users/logout/`、`GET /api/users/me/`、`PATCH /api/users/update-profile/`、`PATCH /api/users/update-username/`。
 - 集成测试：前端 `checkAuth()`、自动重定向；登录后购物车合并；登出清理。
 - 安全测试：CSRF 流程、Session 固定攻击防护（换 Session ID）、暴力破解速率限制（规划）。
+- 自动化验证（2025-10-10）：
+  - `backend/core/tests.py::LoginAPITestCase` 使用测试账号 `test_login_user` 验证成功登录与密码错误返回。
+  - 运行命令：
+    ```bash
+    .venv/bin/python manage.py test core.tests.LoginAPITestCase
+    ```
+    期望输出 `Ran 2 tests ... OK`；失败时检查登录端点 `user-login` 是否可用并确认错误文案。
+- 测试账号策略：
+  - 仅在测试数据库中创建用户，用户名 `test_login_user`、密码 `StrongPass!234`。
+  - 若需在手动脚本（如 `test_login.py`）中复现成功登录，可先在本地数据库执行 `python manage.py shell` 创建相同账号或运行上述测试命令以自动生成。
 
 ## 11. 重构行动项
 - 将登录/注册接口恢复 CSRF 校验，结合前端令牌；记录 ADR。

@@ -1,10 +1,20 @@
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
+import Components from 'unplugin-vue-components/vite'
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    Components({
+      dts: 'src/components.d.ts',
+      resolvers: [
+        ElementPlusResolver({ importStyle: process.env.VITEST ? false : 'css' })
+      ]
+    })
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
@@ -18,10 +28,22 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/tests/setup.ts',
+    css: true,
     coverage: {
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{ts,tsx,vue}'],
       exclude: ['src/main.ts', 'src/router/**', 'src/types/**', 'src/tests/**']
+    }
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vue-vendor': ['vue', 'vue-router', 'vue-i18n', 'pinia'],
+          'element-plus': ['element-plus', '@element-plus/icons-vue'],
+          'axios-lodash': ['axios', 'lodash-es']
+        }
+      }
     }
   }
 })

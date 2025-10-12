@@ -1,12 +1,64 @@
 from rest_framework import serializers
-from .models import Page, ProductCategory, Product, Message, About, Media, HomeContent, ContactInfo, Cart
 
-class PageSerializer(serializers.ModelSerializer):
+from .models import (
+    About,
+    Cart,
+    ContactInfo,
+    HomeContent,
+    Media,
+    Message,
+    Page,
+    Product,
+    ProductCategory,
+)
+
+
+class ContentWorkflowFieldsMixin(serializers.Serializer):
+    status = serializers.CharField(read_only=True)
+    submitted_by = serializers.PrimaryKeyRelatedField(read_only=True)
+    approved_by = serializers.PrimaryKeyRelatedField(read_only=True)
+    reviewed_at = serializers.DateTimeField(read_only=True)
+    published_at = serializers.DateTimeField(read_only=True)
+    archived_at = serializers.DateTimeField(read_only=True)
+    reject_reason = serializers.CharField(read_only=True)
+
+class PageSerializer(ContentWorkflowFieldsMixin, serializers.ModelSerializer):
     class Meta:
         model = Page
-        fields = ['id', 'title_zh', 'title_en', 'slug', 'content_zh', 'content_en', 
-                 'meta_description_zh', 'meta_description_en', 'meta_keywords_zh', 'meta_keywords_en',
-                 'is_published', 'created_at', 'updated_at']
+        fields = [
+            'id',
+            'title_zh',
+            'title_en',
+            'slug',
+            'content_zh',
+            'content_en',
+            'meta_description_zh',
+            'meta_description_en',
+            'meta_keywords_zh',
+            'meta_keywords_en',
+            'is_published',
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
+        read_only_fields = [
+            'is_published',
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
 
 class ProductCategorySerializer(serializers.ModelSerializer):
     children = serializers.SerializerMethodField()
@@ -126,12 +178,44 @@ class MessageSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("公司名称不能超过200个字符")
         return value.strip() if value else value
 
-class AboutSerializer(serializers.ModelSerializer):
+class AboutSerializer(ContentWorkflowFieldsMixin, serializers.ModelSerializer):
     class Meta:
         model = About
-        fields = ['id', 'section_type', 'title_zh', 'title_en', 'title_de', 'title_ru', 'content_zh', 'content_en', 'content_de', 'content_ru',
-                 'image', 'order', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ['created_at', 'updated_at']
+        fields = [
+            'id',
+            'section_type',
+            'title_zh',
+            'title_en',
+            'title_de',
+            'title_ru',
+            'content_zh',
+            'content_en',
+            'content_de',
+            'content_ru',
+            'image',
+            'order',
+            'is_active',
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
+        read_only_fields = [
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
 
 class MediaSerializer(serializers.ModelSerializer):
     file_url = serializers.SerializerMethodField()
@@ -188,22 +272,88 @@ class MediaSerializer(serializers.ModelSerializer):
         
         return value
 
-class HomeContentSerializer(serializers.ModelSerializer):
+class HomeContentSerializer(ContentWorkflowFieldsMixin, serializers.ModelSerializer):
     class Meta:
         model = HomeContent
-        fields = ['id', 'section_type', 'title_zh', 'title_en', 'title_de', 'title_ru', 
-                 'content_zh', 'content_en', 'content_de', 'content_ru', 'image',
-                 'button_text_zh', 'button_text_en', 'button_text_de', 'button_text_ru',
-                 'button_link', 'order', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ['created_at', 'updated_at']
+        fields = [
+            'id',
+            'section_type',
+            'title_zh',
+            'title_en',
+            'title_de',
+            'title_ru',
+            'content_zh',
+            'content_en',
+            'content_de',
+            'content_ru',
+            'image',
+            'button_text_zh',
+            'button_text_en',
+            'button_text_de',
+            'button_text_ru',
+            'button_link',
+            'order',
+            'is_active',
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
+        read_only_fields = [
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
 
-class ContactInfoSerializer(serializers.ModelSerializer):
+class ContactInfoSerializer(ContentWorkflowFieldsMixin, serializers.ModelSerializer):
     class Meta:
         model = ContactInfo
-        fields = ['id', 'contact_type', 'label_zh', 'label_en', 'label_de', 'label_ru',
-                 'value_zh', 'value_en', 'value_de', 'value_ru', 'icon', 
-                 'order', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ['created_at', 'updated_at']
+        fields = [
+            'id',
+            'contact_type',
+            'label_zh',
+            'label_en',
+            'label_de',
+            'label_ru',
+            'value_zh',
+            'value_en',
+            'value_de',
+            'value_ru',
+            'icon',
+            'order',
+            'is_active',
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
+        read_only_fields = [
+            'status',
+            'submitted_by',
+            'approved_by',
+            'reviewed_at',
+            'published_at',
+            'archived_at',
+            'reject_reason',
+            'created_at',
+            'updated_at',
+        ]
 
 
 class CartSerializer(serializers.ModelSerializer):

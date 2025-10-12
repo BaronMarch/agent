@@ -21,7 +21,7 @@
 - 核心框架：`asgiref==3.9.1`、`Django==4.2.25`、`djangorestframework==3.16.1`
 - 数据处理：`pandas==2.2.2`（`cms.views` 导出功能需要）
 - 数据库与配置：`psycopg2-binary==2.9.9`、`python-decouple==3.8`、`sqlparse==0.5.3`
-- 其他：`django-cors-headers==4.7.0`、`Pillow==11.3.0`、`uv==0.7.20`
+- 其他：`django-cors-headers==4.7.0`、`Pillow==11.3.0`、`uv==0.7.20`、`PyYAML==6.0.2`
 <!-- END_BACKEND_DEPENDENCIES -->
 
 ## 关键变量（Backend）

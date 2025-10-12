@@ -1,0 +1,147 @@
+# Automation Console Commands (Phase 1)
+# Schema fields: id, name, desc, cmd (array), cwd, env (map), requires (array), outputs (list of {path, capture}), audit (map)
+
+- id: daily-start
+  name: Daily Start Prompt
+  desc: Fetch and display the daily start prompt (Prompt A)
+  cmd: ["make", "daily-start"]
+  cwd: .
+  env: {}
+  requires: []
+  outputs:
+    - path: docs/logs/{{date}}-daily-start.log
+      capture: stdout
+  audit:
+    enabled: true
+
+- id: daily-end
+  name: Daily End Prompt
+  desc: Fetch and display the daily end prompt (Prompt B)
+  cmd: ["make", "daily-end"]
+  cwd: .
+  env: {}
+  requires: []
+  outputs:
+    - path: docs/logs/{{date}}-daily-end.log
+      capture: stdout
+  audit:
+    enabled: true
+
+- id: env-doc-check
+  name: Environment Doc Check
+  desc: Validate docs/ENVIRONMENT.md against backend/requirements.txt
+  cmd: ["python", "scripts/generate_env_doc.py", "--requirements", "backend/requirements.txt", "--doc", "docs/ENVIRONMENT.md", "--check"]
+  cwd: .
+  env: {}
+  requires: []
+  outputs:
+    - path: docs/logs/{{date}}-env-doc-check.log
+      capture: stdout
+  audit:
+    enabled: true
+
+- id: backend-check
+  name: Django System Check
+  desc: Run Django system checks
+  cmd: ["python", "manage.py", "check"]
+  cwd: backend
+  env:
+    DJANGO_SETTINGS_MODULE: settings
+    DATABASE_URL: postgres://linden:linden@localhost:5432/linden
+  requires: ["venv:backend/.venv"]
+  outputs:
+    - path: docs/logs/{{date}}-backend-check.log
+      capture: stdout
+  audit:
+    enabled: true
+    redact_env: ["DATABASE_URL"]
+
+- id: backend-test-all
+  name: Django Tests (All)
+  desc: Run full Django test suite
+  cmd: ["python", "manage.py", "test"]
+  cwd: backend
+  env:
+    DJANGO_SETTINGS_MODULE: settings
+    DATABASE_URL: postgres://linden:linden@localhost:5432/linden
+  requires: ["venv:backend/.venv"]
+  outputs:
+    - path: docs/logs/{{date}}-backend-tests.log
+      capture: stdout
+  audit:
+    enabled: true
+    redact_env: ["DATABASE_URL"]
+
+- id: backend-test-cart-communication
+  name: Django Tests (Cart ↔ Communication)
+  desc: Contract test between Cart and Communication contexts
+  cmd: ["python", "manage.py", "test", "cms.tests.test_cart_communication"]
+  cwd: backend
+  env:
+    DJANGO_SETTINGS_MODULE: settings
+    DATABASE_URL: postgres://linden:linden@localhost:5432/linden
+  requires: ["venv:backend/.venv"]
+  outputs:
+    - path: docs/logs/{{date}}-backend-test-cart-communication.log
+      capture: stdout
+  audit:
+    enabled: true
+    redact_env: ["DATABASE_URL"]
+
+- id: backend-test-login
+  name: Django Tests (Login API)
+  desc: Run core Login API test case
+  cmd: ["python", "manage.py", "test", "core.tests.LoginAPITestCase"]
+  cwd: backend
+  env:
+    DJANGO_SETTINGS_MODULE: settings
+    DATABASE_URL: postgres://linden:linden@localhost:5432/linden
+  requires: ["venv:backend/.venv"]
+  outputs:
+    - path: docs/logs/{{date}}-backend-test-login.log
+      capture: stdout
+  audit:
+    enabled: true
+    redact_env: ["DATABASE_URL"]
+
+- id: frontend-lint
+  name: Frontend Lint
+  desc: Run ESLint in frontend-app
+  cmd: ["npm", "run", "lint"]
+  cwd: frontend-app
+  env: {}
+  requires: []
+  outputs:
+    - path: docs/logs/{{date}}-frontend-lint.log
+      capture: stdout
+  audit:
+    enabled: true
+
+- id: frontend-test
+  name: Frontend Unit Tests
+  desc: Run Vitest in CI mode
+  cmd: ["npm", "run", "test", "--", "--run"]
+  cwd: frontend-app
+  env:
+    CI: "true"
+    SASS_SILENCE_DEPRECATIONS: "*"
+  requires: []
+  outputs:
+    - path: docs/logs/{{date}}-frontend-test.log
+      capture: stdout
+  audit:
+    enabled: true
+
+- id: frontend-build
+  name: Frontend Build
+  desc: Build Vite production bundle
+  cmd: ["npm", "run", "build"]
+  cwd: frontend-app
+  env:
+    SASS_SILENCE_DEPRECATIONS: "*"
+  requires: []
+  outputs:
+    - path: docs/logs/{{date}}-frontend-build.log
+      capture: stdout
+  audit:
+    enabled: true

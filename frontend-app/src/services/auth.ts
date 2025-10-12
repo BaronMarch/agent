@@ -26,6 +26,8 @@ interface AuthResponse {
     avatar?: string
     email_verified: boolean
     date_joined: string
+    can_modify_username?: boolean
+    next_username_modification_date?: string
   }
 }
 

@@ -1,1 +1,29 @@
 .venv/
+db.sqlite3
+*.sqlite3
+.DS_Store
+**/.DS_Store
+**/.AppleDouble
+**/.LSOverride
+
+# Icon files
+Icon?
+
+# Thumbnails
+._*
+
+# Spotlight
+.Spotlight-V100
+
+# Trash
+.Trashes
+
+# Disk image caches
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items

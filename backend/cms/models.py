@@ -19,6 +19,14 @@ def media_file_upload_to(instance, filename):
     
     return filename
 
+class ContentStatus(models.TextChoices):
+    DRAFT = "draft", _("草稿")
+    IN_REVIEW = "in_review", _("审核中")
+    APPROVED = "approved", _("已批准")
+    PUBLISHED = "published", _("已发布")
+    ARCHIVED = "archived", _("已归档")
+
+
 class Media(models.Model):
     """媒体文件模型"""
     MEDIA_TYPE_CHOICES = [
@@ -89,6 +97,12 @@ def product_image_upload_to(instance, filename):
 # 重新添加缺失的模型
 class Page(models.Model):
     """页面模型"""
+    status = models.CharField(
+        _("发布状态"),
+        max_length=20,
+        choices=ContentStatus.choices,
+        default=ContentStatus.DRAFT,
+    )
     title_zh = models.CharField(_("中文标题"), max_length=200, default='未命名页面')
     title_en = models.CharField(_("英文标题"), max_length=200, blank=True)
     slug = models.SlugField(_("URL标识"), unique=True)
@@ -98,7 +112,27 @@ class Page(models.Model):
     meta_description_en = models.TextField(_("英文Meta描述"), blank=True)
     meta_keywords_zh = models.TextField(_("中文Meta关键词"), blank=True)
     meta_keywords_en = models.TextField(_("英文Meta关键词"), blank=True)
-    is_published = models.BooleanField(_("是否发布"), default=True)
+    is_published = models.BooleanField(_("是否发布"), default=False)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='submitted_pages',
+        verbose_name=_("提交人"),
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='approved_pages',
+        verbose_name=_("审批人"),
+    )
+    reviewed_at = models.DateTimeField(_("审核时间"), null=True, blank=True)
+    published_at = models.DateTimeField(_("发布时间"), null=True, blank=True)
+    archived_at = models.DateTimeField(_("归档时间"), null=True, blank=True)
+    reject_reason = models.TextField(_("驳回原因"), blank=True)
     created_at = models.DateTimeField(_("创建时间"), auto_now_add=True)
     updated_at = models.DateTimeField(_("更新时间"), auto_now=True)
 
@@ -316,7 +350,33 @@ class About(models.Model):
     content_ru = models.TextField(_('俄文内容'), blank=True)
     image = models.ImageField(_('图片'), upload_to='about/', blank=True, null=True)
     order = models.IntegerField(_('排序'), default=0)
+    status = models.CharField(
+        _('发布状态'),
+        max_length=20,
+        choices=ContentStatus.choices,
+        default=ContentStatus.DRAFT,
+    )
     is_active = models.BooleanField(_('是否激活'), default=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='submitted_about_sections',
+        verbose_name=_('提交人'),
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='approved_about_sections',
+        verbose_name=_('审批人'),
+    )
+    reviewed_at = models.DateTimeField(_('审核时间'), null=True, blank=True)
+    published_at = models.DateTimeField(_('发布时间'), null=True, blank=True)
+    archived_at = models.DateTimeField(_('归档时间'), null=True, blank=True)
+    reject_reason = models.TextField(_('驳回原因'), blank=True)
     created_at = models.DateTimeField(_('创建时间'), auto_now_add=True)
     updated_at = models.DateTimeField(_('更新时间'), auto_now=True)
 
@@ -353,7 +413,33 @@ class HomeContent(models.Model):
     button_text_ru = models.CharField(_('俄文按钮文字'), max_length=50, blank=True)
     button_link = models.CharField(_('按钮链接'), max_length=200, blank=True)
     order = models.IntegerField(_('排序'), default=0)
+    status = models.CharField(
+        _('发布状态'),
+        max_length=20,
+        choices=ContentStatus.choices,
+        default=ContentStatus.DRAFT,
+    )
     is_active = models.BooleanField(_('是否激活'), default=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='submitted_home_contents',
+        verbose_name=_('提交人'),
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='approved_home_contents',
+        verbose_name=_('审批人'),
+    )
+    reviewed_at = models.DateTimeField(_('审核时间'), null=True, blank=True)
+    published_at = models.DateTimeField(_('发布时间'), null=True, blank=True)
+    archived_at = models.DateTimeField(_('归档时间'), null=True, blank=True)
+    reject_reason = models.TextField(_('驳回原因'), blank=True)
     created_at = models.DateTimeField(_('创建时间'), auto_now_add=True)
     updated_at = models.DateTimeField(_('更新时间'), auto_now=True)
 
@@ -386,7 +472,33 @@ class ContactInfo(models.Model):
     value_ru = models.CharField(_('俄文值'), max_length=200, blank=True)
     icon = models.CharField(_('图标类名'), max_length=50, blank=True, help_text=_('例如: el-icon-location'))
     order = models.IntegerField(_('排序'), default=0)
+    status = models.CharField(
+        _('发布状态'),
+        max_length=20,
+        choices=ContentStatus.choices,
+        default=ContentStatus.DRAFT,
+    )
     is_active = models.BooleanField(_('是否激活'), default=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='submitted_contact_infos',
+        verbose_name=_('提交人'),
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='approved_contact_infos',
+        verbose_name=_('审批人'),
+    )
+    reviewed_at = models.DateTimeField(_('审核时间'), null=True, blank=True)
+    published_at = models.DateTimeField(_('发布时间'), null=True, blank=True)
+    archived_at = models.DateTimeField(_('归档时间'), null=True, blank=True)
+    reject_reason = models.TextField(_('驳回原因'), blank=True)
     created_at = models.DateTimeField(_('创建时间'), auto_now_add=True)
     updated_at = models.DateTimeField(_('更新时间'), auto_now=True)
 
@@ -397,6 +509,34 @@ class ContactInfo(models.Model):
 
     def __str__(self):
         return f"{self.get_contact_type_display()} - {self.label_zh}"
+
+
+class ContentAuditLog(models.Model):
+    """内容审计日志"""
+
+    content_type = models.CharField(_('内容类型'), max_length=50)
+    object_id = models.CharField(_('对象标识'), max_length=64)
+    action = models.CharField(_('操作动作'), max_length=50)
+    from_status = models.CharField(_('原状态'), max_length=20, blank=True)
+    to_status = models.CharField(_('目标状态'), max_length=20, blank=True)
+    performed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='content_audit_logs',
+        verbose_name=_('执行人'),
+    )
+    notes = models.TextField(_('备注'), blank=True)
+    created_at = models.DateTimeField(_('创建时间'), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _('内容审计日志')
+        verbose_name_plural = _('内容审计日志')
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.content_type}:{self.object_id} {self.action}"
 
 
 class Cart(models.Model):

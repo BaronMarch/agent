@@ -86,6 +86,7 @@ import { onMounted, onUnmounted } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useRouter } from 'vue-router'
 import { Close, Document, Delete, Message, ChatDotRound, DocumentCopy } from '@element-plus/icons-vue'
+import { ElMessage } from 'element-plus'
 
 const cartStore = useCartStore()
 const router = useRouter()

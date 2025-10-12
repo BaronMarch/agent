@@ -256,12 +256,12 @@ const getFileTypeDisplay = (fileType: string) => {
 }
 
 const getFileTypeTagType = (fileType: string) => {
-  const typeMap: Record<string, string> = {
+  const typeMap: Record<string, 'success' | 'warning' | 'info' | 'danger'> = {
     image: 'success',
     video: 'warning',
     document: 'info'
   }
-  return typeMap[fileType] || 'default'
+  return typeMap[fileType] as 'success' | 'warning' | 'info' | 'danger' | undefined
 }
 
 const formatDate = (dateString: string) => {

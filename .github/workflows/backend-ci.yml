@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DJANGO_SETTINGS_MODULE: backend.settings
-      PYTHONPATH: backend
+      PYTHONPATH: ${{ github.workspace }}
     services:
       postgres:
-        image: postgres:15
+        image: postgres:16
         env:
           POSTGRES_DB: linden
           POSTGRES_USER: linden
@@ -52,7 +52,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r backend/requirements.txt
 
+      - uses: dorny/paths-filter@v3
+        id: changes
+        with:
+          filters: |
+            deps:
+              - 'backend/requirements.txt'
+
       - name: Generate environment documentation (check mode)
+        if: steps.changes.outputs.deps == 'true'
         run: |
           python scripts/generate_env_doc.py --requirements backend/requirements.txt --doc docs/ENVIRONMENT.md --check
 

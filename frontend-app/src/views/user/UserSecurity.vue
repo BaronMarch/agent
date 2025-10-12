@@ -88,7 +88,7 @@
           v-model="twoFactorEnabled" 
           :active-text="$t('user.security.twoFactor.enabled')"
           :inactive-text="$t('user.security.twoFactor.disabled')"
-          @change="toggleTwoFactor"
+          @change="onTwoFactorChange"
         />
       </div>
     </el-card>
@@ -217,6 +217,11 @@ const toggleTwoFactor = async (enabled: boolean) => {
     // 恢复开关状态
     twoFactorEnabled.value = !enabled
   }
+}
+
+const onTwoFactorChange = async (val: string | number | boolean) => {
+  const enabled = Boolean(val)
+  await toggleTwoFactor(enabled)
 }
 </script>
 

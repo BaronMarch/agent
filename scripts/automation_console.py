@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+try:
+    import yaml  # PyYAML
+except Exception as e:
+    print("ERROR: PyYAML not installed. Please add 'PyYAML' to backend/requirements.txt and install.", file=sys.stderr)
+    raise
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+COMMANDS_YAML = REPO_ROOT / "docs" / "automation-console.commands.yaml"
+LOGS_DIR = REPO_ROOT / "docs" / "logs"
+
+
+def load_commands():
+    if not COMMANDS_YAML.exists():
+        raise FileNotFoundError(f"Commands file not found: {COMMANDS_YAML}")
+    with COMMANDS_YAML.open("r", encoding="utf-8") as f:
+        data = yaml.safe_load(f) or []
+    if not isinstance(data, list):
+        raise ValueError("commands YAML must be a list")
+    # Ensure each has required fields
+    for i, item in enumerate(data):
+        if not isinstance(item, dict) or "id" not in item or "cmd" not in item:
+            raise ValueError(f"Invalid command entry at index {i}")
+    return data
+
+
+def list_commands(cmds):
+    lines = []
+    for c in cmds:
+        lines.append(f"- {c.get('id')}\t{c.get('name','')}\t{c.get('desc','')}")
+    return "\n".join(lines)
+
+
+def apply_template(s: str, date_str: str) -> str:
+    return s.replace("{{date}}", date_str)
+
+
+def ensure_parent_dir(path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def resolve_python_for_venv(venv_path: Path) -> Path:
+    # macOS/Linux venv layout
+    candidate = venv_path / "bin" / "python"
+    return candidate
+
+
+def run_command(cmd_def: dict, date_str: str) -> int:
+    cmd = list(cmd_def.get("cmd", []))
+    cwd = cmd_def.get("cwd", ".")
+    env_map = dict(cmd_def.get("env", {}) or {})
+    requires = list(cmd_def.get("requires", []) or [])
+    outputs = list(cmd_def.get("outputs", []) or [])
+    audit = dict(cmd_def.get("audit", {}) or {})
+
+    # Resolve CWD
+    workdir = (REPO_ROOT / cwd).resolve()
+
+    # Handle requires venv: paths
+    venv_python = None
+    for req in requires:
+        if isinstance(req, str) and req.startswith("venv:"):
+            venv_rel = req.split(":", 1)[1]
+            venv_path = (REPO_ROOT / venv_rel).resolve()
+            if not venv_path.exists():
+                raise FileNotFoundError(f"Required venv not found: {venv_path}")
+            venv_python = resolve_python_for_venv(venv_path)
+            if not venv_python.exists():
+                raise FileNotFoundError(f"Venv python not found: {venv_python}")
+
+    # If first token is 'python' and venv_python is set, replace it
+    if cmd and cmd[0] == "python" and venv_python is not None:
+        cmd[0] = str(venv_python)
+
+    # Build environment
+    proc_env = os.environ.copy()
+    for k, v in env_map.items():
+        proc_env[str(k)] = str(v)
+
+    # Prepare outputs
+    captured_stdout = None
+    captured_stderr = None
+
+    start = time.time()
+    started_at = datetime.now().isoformat(timespec="seconds")
+    try:
+        proc = subprocess.run(
+            cmd,
+            cwd=str(workdir),
+            env=proc_env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        captured_stdout = proc.stdout
+        captured_stderr = proc.stderr
+        returncode = proc.returncode
+    except Exception as e:
+        captured_stdout = ""
+        captured_stderr = f"{type(e).__name__}: {e}"
+        returncode = 1
+    ended_at = datetime.now().isoformat(timespec="seconds")
+    duration = round(time.time() - start, 3)
+
+    # Write outputs
+    written_paths = []
+    for out in outputs:
+        try:
+            path_tpl = out.get("path")
+            capture = (out.get("capture") or "stdout").lower()
+            if not path_tpl:
+                continue
+            path_str = apply_template(path_tpl, date_str)
+            out_path = (REPO_ROOT / path_str).resolve()
+            ensure_parent_dir(out_path)
+            if capture == "stdout":
+                content = captured_stdout if captured_stdout is not None else ""
+            elif capture == "stderr":
+                content = captured_stderr if captured_stderr is not None else ""
+            else:
+                content = (captured_stdout or "")
+            out_path.write_text(content, encoding="utf-8")
+            written_paths.append(str(out_path.relative_to(REPO_ROOT)))
+        except Exception as e:
+            print(f"WARN: failed to write output {out}: {e}", file=sys.stderr)
+
+    # Write audit
+    if audit.get("enabled"):
+        redact_keys = set(audit.get("redact_env", []) or [])
+        env_record = {k: ("***redacted***" if k in redact_keys else v) for k, v in env_map.items()}
+        audit_obj = {
+            "id": cmd_def.get("id"),
+            "name": cmd_def.get("name"),
+            "desc": cmd_def.get("desc"),
+            "cmd": cmd,
+            "cwd": str(workdir.relative_to(REPO_ROOT)),
+            "env": env_record,
+            "started_at": started_at,
+            "ended_at": ended_at,
+            "duration_s": duration,
+            "returncode": returncode,
+            "outputs": written_paths,
+            "stderr_preview": (captured_stderr or "")[:4000],
+        }
+        audit_name = f"{date_str}-{cmd_def.get('id','unknown')}.audit.json"
+        audit_path = LOGS_DIR / audit_name
+        ensure_parent_dir(audit_path)
+        audit_path.write_text(json.dumps(audit_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Print summary to stdout
+    print(f"[automation-console] id={cmd_def.get('id')} rc={returncode} duration={duration}s")
+    if written_paths:
+        print("outputs:")
+        for p in written_paths:
+            print(f"- {p}")
+    if captured_stderr:
+        print("stderr:")
+        print(captured_stderr)
+
+    return returncode
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Automation Console (Phase 1) Loader")
+    parser.add_argument("--list", action="store_true", help="List available command IDs")
+    parser.add_argument("--run", dest="run_id", help="Run a command by id")
+    parser.add_argument("--date", dest="date_str", help="Override date placeholder, default YYYY-MM-DD")
+    args = parser.parse_args()
+
+    cmds = load_commands()
+
+    if args.list:
+        print(list_commands(cmds))
+        return 0
+
+    if not args.run_id:
+        parser.error("--run <id> required unless --list")
+
+    date_str = args.date_str or datetime.now().strftime("%Y-%m-%d")
+
+    cmd_def = next((c for c in cmds if c.get("id") == args.run_id), None)
+    if not cmd_def:
+        print(f"ERROR: command id not found: {args.run_id}", file=sys.stderr)
+        return 2
+
+    return run_command(cmd_def, date_str)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

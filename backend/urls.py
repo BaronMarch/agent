@@ -19,7 +19,20 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
-from cms.views import PageViewSet, ProductCategoryViewSet, ProductViewSet, MessageViewSet, AboutViewSet, MediaViewSet, ContactInfoViewSet, CartViewSet, UserMessageViewSet
+from cms.views import (
+    PageViewSet,
+    ProductCategoryViewSet,
+    ProductViewSet,
+    MessageViewSet,
+    AboutViewSet,
+    MediaViewSet,
+    ContactInfoViewSet,
+    CartViewSet,
+    UserMessageViewSet,
+    AdminPageViewSet,
+    AdminAboutViewSet,
+    AdminContactInfoViewSet,
+)
 from core.views import UserViewSet
 
 router = DefaultRouter()
@@ -33,6 +46,9 @@ router.register(r'users', UserViewSet)
 router.register(r'contact-info', ContactInfoViewSet)
 router.register(r'cart', CartViewSet)
 router.register(r'user-messages', UserMessageViewSet, basename='user-message')
+router.register(r'admin/pages', AdminPageViewSet, basename='admin-page')
+router.register(r'admin/about', AdminAboutViewSet, basename='admin-about')
+router.register(r'admin/contact-info', AdminContactInfoViewSet, basename='admin-contact-info')
 
 urlpatterns = [
     path('admin/', admin.site.urls),

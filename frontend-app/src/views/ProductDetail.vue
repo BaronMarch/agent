@@ -187,10 +187,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, onUnmounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Picture, ArrowLeft, ArrowRight, ShoppingCart } from '@element-plus/icons-vue'
-import { productService, type Product, type ProductCategory, type ProductImage } from '@/services/products'
+import { productService, type Product, type ProductCategory } from '@/services/products'
 import { useI18n } from 'vue-i18n'
 import BreadcrumbNav from '@/components/BreadcrumbNav.vue'
 import { useCartStore } from '@/stores/cart'
