@@ -1,6 +1,6 @@
 # Automation Console Evaluation
 
-> 更新时间：2025-10-12 21:38 (UTC+08:00)
+> 更新时间：2025-10-12 23:09 (UTC+08:00)
 
 ## 1. 背景
 - 现有每日例行需要人工运行 `make daily-start` / `make daily-end`、激活虚拟环境、执行测试命令、整理 `DDD.md` / `DDDMANUAL.md`。
@@ -39,9 +39,10 @@
 
 ### Phase 2 更新（2025-10-12）
 - **交互式菜单（无外部依赖）**：`python scripts/automation_console.py --menu`
-  - 支持命令过滤（`f <kw>`）、查看详情（`v <idx>`）、执行命令（`r <idx>`）。
-  - 执行结果自动写入 `docs/logs/` 并生成审计 JSON。
-- **审计增强**：新增 `stdout_preview` 字段，便于快速浏览标准输出摘要。
+  - 支持命令过滤（`f <kw>`）、分组过滤（`g <Group>`，`gf` 清除）、查看详情（`v <idx>`）、执行命令（`r <idx>`）。
+  - 菜单执行时支持**实时日志流**（stdout/stderr 边跑边打印），同时仍写入 `docs/logs/` 并生成审计 JSON（含 `stdout_preview`）。
+  - 命令清单支持 `group` 字段用于分组展示（如：Daily、Docs、Backend、Frontend、Frontend E2E）。
+ - **审计增强**：新增 `stdout_preview` 字段，便于快速浏览标准输出摘要。
 
 ## 6. 后续任务
 - 编制操作台需求清单（角色、命令、日志存储、权限）。
@@ -59,9 +60,18 @@
   python scripts/automation_console.py --menu
   # 在界面中：
   # f <kw>  过滤关键字
+  # g <Group>  按分组过滤（如：g Frontend / g Backend）
+  # gf       清除分组过滤
   # v <idx> 查看命令详情
   # r <idx> 执行命令（默认开启审计）
+  # 说明：r <idx> 执行时支持实时输出（stdout/stderr）
+  # rr      重跑上一次命令
+  # s       从审计生成 Markdown 摘要（docs/logs/<date>-<id>.summary.md）
   ```
+
+### 6.2 菜单顶部状态说明
+- 显示格式：`[Group=<当前分组>] [Visible=<可见数>/<总数>] [Last=<上次ID> rc=<退出码>]`
+- 当没有上一次执行记录时，不显示 `Last=...` 段。
 
 ## 7. Phase 1 命令清单（草案）
 - **环境与依赖**
@@ -101,12 +111,13 @@
   - 日志：将 stdout/stderr 持久化至 `docs/logs/` 并追加审计记录。
 
 ## 9. Phase 1 命令元数据 Schema（草案）
-- **字段**：`id`、`name`、`desc`、`cmd[]`、`cwd`、`env{}`、`requires[]`、`outputs[]`、`audit{}`。
+- **字段**：`id`、`name`、`group`、`desc`、`cmd[]`、`cwd`、`env{}`、`requires[]`、`outputs[]`、`audit{}`。
 - **示例（YAML）**：
 
 ```yaml
 - id: backend-check
   name: Django check
+  group: Backend
   desc: Run django system check
   cmd: ["python", "manage.py", "check"]
   cwd: backend
