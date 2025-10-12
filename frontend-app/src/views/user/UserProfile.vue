@@ -23,7 +23,7 @@
               :before-upload="beforeAvatarUpload"
             >
               <img v-if="formData.avatar" :src="formData.avatar" class="avatar" />
-              <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
+              <el-icon v-else class="avatar-uploader-icon"><i-ep-plus /></el-icon>
             </el-upload>
           </el-form-item>
         </el-col>
@@ -110,7 +110,6 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { Plus } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 import { authService } from '@/services/auth'
 import { userService } from '@/services/user'

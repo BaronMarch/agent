@@ -10,7 +10,7 @@
         <div class="card-header">
           <span>{{ $t('user.messages.inbox') }}</span>
           <el-button type="primary" size="small" @click="refreshMessages">
-            <el-icon><Refresh /></el-icon>
+            <el-icon><i-ep-refresh /></el-icon>
             {{ $t('common.refresh') }}
           </el-button>
         </div>
@@ -69,7 +69,6 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Refresh } from '@element-plus/icons-vue'
 import MessageList from './MessageList.vue'
 import MessageHistoryList from './MessageHistoryList.vue'
 import { userMessageService } from '@/services/user-messages'

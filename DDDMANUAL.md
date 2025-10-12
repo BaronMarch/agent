@@ -1,6 +1,6 @@
 # DDD Manual
 
-> 更新时间：2025-10-11 15:14 (UTC+08:00)
+> 更新时间：2025-10-12 20:33 (UTC+08:00)
 
 ## 每日启动 Checklist
 - **[加载上下文]** 打开 `DDDMANUAL.md`、`DDD.md` 末尾最近会话，确认最新待办与决策。
@@ -99,10 +99,12 @@
 
 #### 4.7 CI 支撑
 - **流程梳理**：`backend-ci.yml` 顺序为依赖安装 → 环境文档校验 → `manage.py check` → `manage.py migrate --noinput` → `manage.py test`（使用 PostgreSQL 服务）。
+- **Gate**：`backend-ci.yml` 使用 `dorny/paths-filter@v3`，仅当 `backend/requirements.txt` 变更时执行“环境文档校验（--check）”。
 - **本地彩排结果**：复跑后 `generate_env_doc`、`manage.py check`、`manage.py migrate`、`manage.py test` 全部通过（13 tests）。
 - **修复要点**：拆分 `backend/cms/tests/test_messages_api.py`、更新 `cms/services/__init__.py` 惰性导入并在需要时调用 `django.setup()`。
 - **注意事项**：如增强留言校验/限速需同步更新测试断言与文档；CI 命令保持 `python manage.py test`。
 - **前端链路验证（2025-10-11）**：`npm run lint`（ESLint v8）、`npm run build`（Vite 产出，含 Sass legacy API 警告待跟进）、`npm run test -- --run`（Vitest 通过，Element Plus 输入 `size="small"` 告警可忽略）。
+- **Sass 静默（2025-10-12）**：前端 CI（`frontend-ci.yml`）的“Run unit tests/Build”与集成 CI（`integration-ci.yml`）的“Build”步骤注入 `SASS_SILENCE_DEPRECATIONS="*"`，对齐本地与 CI 输出。
 - **CI 复跑结果（2025-10-11 14:50）**：GitHub PR 上 `Backend CI`（`python manage.py check/migrate/test`）、`Frontend CI`（`npm ci && npm run build`）、`Integration CI`（含 Django check/migrations/test）全部绿勾；Workflow `PYTHONPATH` 统一为 `${{ github.workspace }}` 解决模块导入错误。
 - **前端测试告警处理（2025-10-11 15:04）**：`frontend-app/src/components/__tests__/CartPanel.spec.ts` 自定义 `el-input` stub，手动转发 `size` 等属性；`npm run lint`、`npm run test -- --run` 无警告，仅剩 Sass legacy API 提示。
 - **日终收尾（2025-10-11 15:14）**：`DDD.md` 追加对话 #2 全量原文；提醒在 PR 评论附 CI 结果、后续关注 TypeScript 版本提示与 Sass legacy API。
@@ -212,6 +214,8 @@
   - 设计 TUI 原型流程（屏幕、菜单、日志窗）。
   - 定义审计日志格式（操作者、时间、命令、结果）。
   - 评估依赖库（如 `Textual`）与集成策略。
+ - **CI 主版本统一（完成，2025-10-12）**：统一 CI PostgreSQL 为 16，更新 `/.github/workflows/backend-ci.yml`，同步 `docs/CI.md` 与 `docs/pr-draft-2025-10-10-ci-docs.md`。
+ - **自动化命令清单（完成，2025-10-12）**：新增 `docs/automation-console.commands.yaml`，整理 10 个高频命令；`docs/automation-console.md` 追加命令元数据 Schema 与审计示例。
 - **Git 提交流程模板**：推广 `daily/<date>-<desc>` 分支 + PR + tag 的流程，作为日常工作标准。
 
 ### 9. 历史变更
@@ -235,6 +239,7 @@
 - 2025-10-11 14:10：记录 CI 修复（后端 PYTHONPATH、前端 ESLint/TS 修复、`npm run lint/build/test` 验证）并更新 PR 草稿 `docs/pr-draft-2025-10-10-ci-docs.md`。
 - 2025-10-11 14:52：追加 GitHub Actions 复跑成功记录，注明 `PYTHONPATH=${{ github.workspace }}` 调整及三条 workflow 全绿。
 - 2025-10-11 15:14：总结 Element Plus 警告清理、CI 收尾及后续提醒；确认 `DDD.md` 对话 #2 已记录原文。
+ - 2025-10-12 15:31：统一 CI PostgreSQL 至 16（`backend-ci.yml`）、更新 `docs/CI.md` 与 `docs/pr-draft-2025-10-10-ci-docs.md`；新增 `docs/automation-console.commands.yaml` 并补充 `docs/automation-console.md`；记录本地后端/前端验证结果。
 
 ---
 

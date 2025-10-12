@@ -17,9 +17,9 @@
             <el-button 
               type="primary" 
               size="large" 
-              :icon="ArrowRightBold"
               @click="handleSlideAction(slide)"
             >
+              <el-icon><i-ep-arrow-right-bold /></el-icon>
               {{ $t(slide.buttonText || 'home.learnMore') }}
             </el-button>
           </div>
@@ -30,7 +30,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRightBold } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 
 interface CarouselSlide {

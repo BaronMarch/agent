@@ -3695,6 +3695,35 @@ WINDSURF 添加
     - 如需，评估前端 chunk 拆分、TS/ESLint 版本对齐与 Sass API 迁移；
     - 自动化操作台：基于 `docs/automation-console.commands.yaml` 设计最小加载器，输出到 `docs/logs/` 并写入审计记录。
   
+  ## 2025-10-12 对话 #3 — PR 合并与收尾
+
+  ### 合并与 CI
+  - PR `#1` 已 squash merge，三条 CI 最新一轮全部通过。
+  - 链接：
+    - PR: https://github.com/BaronMarch/lindencli/pull/1
+    - Checks: https://github.com/BaronMarch/lindencli/pull/1/checks
+  - 关键变更：
+    - `/.github/workflows/backend-ci.yml`：使用 `dorny/paths-filter@v3` gate 依赖文档校验，仅 `backend/requirements.txt` 变更才执行。
+    - `/.github/workflows/frontend-ci.yml`、`/.github/workflows/integration-ci.yml`：在测试/构建步骤注入 `SASS_SILENCE_DEPRECATIONS="*"`。
+    - `frontend-app/vite.config.ts`：`Components({ dts: 'src/components.d.ts' })`；本地生成 `frontend-app/src/components.d.ts`。
+    - 删除重复文件：`frontend-app/components.d.ts`。
+    - 忽略日志：新增 `docs/.gitignore`，忽略 `docs/logs/`。
+
+  ### 命令与操作
+  - `gh pr comment 1 -b "Update: CI all green + bundle metrics + Sass mitigation"`
+  - `gh pr merge 1 --squash --delete-branch`
+  - `git rm -f frontend-app/components.d.ts`
+  - `git add .github/workflows/backend-ci.yml docs/.gitignore`
+  - `git commit -m "ci(backend): gate env doc check; chore: ignore logs; cleanup: remove duplicate components.d.ts"`
+  - `git push`
+
+  ### 下一步
+  - 文档收尾：更新 `DDDMANUAL.md` 与 `docs/CI.md`，补充 gate 与 Sass 静默约定。
+  - 自动化操作台 Phase 2：TUI 原型与审计增强。
+  - 前端优化：`unplugin-icons`、路由级懒加载核验、产物分析。
+  - E2E：引入 Playwright/Cypress 的最小流程。
+  - 发布：草拟 `v0.1.0` Release Notes（含构建体积与 CI 状态）。
+  
   ## 2025-10-12 对话 #2 — 自动化控制台闭环与前端包体优化
 
   ### 命令与操作记录

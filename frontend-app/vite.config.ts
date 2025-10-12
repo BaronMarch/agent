@@ -3,6 +3,8 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import Icons from 'unplugin-icons/vite'
+import IconsResolver from 'unplugin-icons/resolver'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,9 +13,11 @@ export default defineConfig({
     Components({
       dts: 'src/components.d.ts',
       resolvers: [
-        ElementPlusResolver({ importStyle: process.env.VITEST ? false : 'css' })
+        ElementPlusResolver({ importStyle: process.env.VITEST ? false : 'css' }),
+        IconsResolver({ prefix: 'i', enabledCollections: ['ep'] })
       ]
-    })
+    }),
+    Icons({ autoInstall: true })
   ],
   resolve: {
     alias: {

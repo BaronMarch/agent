@@ -40,11 +40,11 @@
               
               <div class="message-meta" v-if="message.company || message.phone">
                 <span v-if="message.company" class="meta-item">
-                  <el-icon><OfficeBuilding /></el-icon>
+                  <el-icon><i-ep-office-building /></el-icon>
                   {{ message.company }}
                 </span>
                 <span v-if="message.phone" class="meta-item">
-                  <el-icon><Phone /></el-icon>
+                  <el-icon><i-ep-phone /></el-icon>
                   {{ message.phone }}
                 </span>
               </div>
@@ -71,7 +71,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { OfficeBuilding, Phone } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 

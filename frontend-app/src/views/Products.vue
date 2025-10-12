@@ -30,7 +30,7 @@
                     @click="currentView = 'category'"
                     size="large"
                   >
-                    <el-icon><Folder /></el-icon>
+                    <el-icon><i-ep-folder /></el-icon>
                     {{ t('products.viewByCategory') }}
                   </el-button>
                   <el-button 
@@ -38,7 +38,7 @@
                     @click="currentView = 'all'"
                     size="large"
                   >
-                    <el-icon><Grid /></el-icon>
+                    <el-icon><i-ep-grid /></el-icon>
                     {{ t('products.viewAllProducts') }}
                   </el-button>
                 </div>
@@ -57,7 +57,7 @@
                   clearable
                 >
                   <template #prefix>
-                    <el-icon><Search /></el-icon>
+                    <el-icon><i-ep-search /></el-icon>
                   </template>
                 </el-input>
               </el-col>
@@ -95,8 +95,8 @@
                 <h3>{{ getCategoryName(category) }}</h3>
                 <span class="product-count">({{ category.products.length }} {{ t('products.products') }})</span>
                 <el-icon class="expand-icon">
-                  <ArrowDown v-if="expandedCategories[category.id]" />
-                  <ArrowRight v-else />
+                  <i-ep-arrow-down v-if="expandedCategories[category.id]" />
+                  <i-ep-arrow-right v-else />
                 </el-icon>
               </div>
               
@@ -121,8 +121,8 @@
                 <h3>{{ t('products.uncategorized') }}</h3>
                 <span class="product-count">({{ uncategorizedProducts.length }} {{ t('products.products') }})</span>
                 <el-icon class="expand-icon">
-                  <ArrowDown v-if="expandedCategories.uncategorized" />
-                  <ArrowRight v-else />
+                  <i-ep-arrow-down v-if="expandedCategories.uncategorized" />
+                  <i-ep-arrow-right v-else />
                 </el-icon>
               </div>
               
@@ -170,7 +170,6 @@
 import { ref, onMounted, computed, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { debounce } from 'lodash-es'
-import { Search, Folder, Grid, ArrowRight, ArrowDown } from '@element-plus/icons-vue'
 import { productService, type Product, type ProductCategory } from '@/services/products'
 import HierarchicalCategorySelect from '@/components/HierarchicalCategorySelect.vue'
 import ProductCard from '@/components/ProductCard.vue'

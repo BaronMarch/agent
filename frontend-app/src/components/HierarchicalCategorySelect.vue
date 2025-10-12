@@ -4,9 +4,9 @@
     <el-button 
       type="primary" 
       @click="dialogVisible = true"
-      :icon="ArrowRight"
       class="trigger-button"
     >
+      <el-icon><i-ep-arrow-right /></el-icon>
       {{ selectedCategory ? getFullCategoryPath(selectedCategory) : ($t && $t('common.selectCategory') ? $t('common.selectCategory') : '选择分类') }}
     </el-button>
 
@@ -27,7 +27,7 @@
             @input="handleSearch"
           >
             <template #prefix>
-              <el-icon><Search /></el-icon>
+              <el-icon><i-ep-search /></el-icon>
             </template>
           </el-input>
         </div>
@@ -67,7 +67,7 @@
                 class="children-icon"
                 @click.stop="navigateToCategory(category)"
               >
-                <ArrowRight />
+                <i-ep-arrow-right />
               </el-icon>
               
               <!-- 选择指示器 -->
@@ -75,7 +75,7 @@
                 v-if="isCategorySelected(category)" 
                 class="selected-icon"
               >
-                <Check />
+                <i-ep-check />
               </el-icon>
             </div>
           </div>
@@ -104,7 +104,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
 import { debounce } from 'lodash-es'
-import { Search, ArrowRight, Check } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { productService, type ProductCategory } from '@/services/products'
 

@@ -16,9 +16,9 @@
             <div v-else class="contact-info-content">
               <div v-for="item in contactInfo" :key="item.id" class="contact-info-item">
                 <el-icon>
-                  <Location v-if="item.contact_type === 'address'" />
-                  <Phone v-if="item.contact_type === 'phone'" />
-                  <Message v-if="item.contact_type === 'email'" />
+                  <i-ep-location v-if="item.contact_type === 'address'" />
+                  <i-ep-phone v-if="item.contact_type === 'phone'" />
+                  <i-ep-message v-if="item.contact_type === 'email'" />
                 </el-icon>
                 <span>{{ getLocalizedValue(item) }}</span>
               </div>
@@ -65,7 +65,7 @@
                   <el-form-item :label="t('contact.message')" prop="message">
                     <div class="message-with-cart" v-if="form.message.includes('产品清单')">
                       <el-tag type="success" size="small" class="cart-indicator">
-                        <el-icon><ShoppingCart /></el-icon>
+                        <el-icon><i-ep-shopping-cart /></el-icon>
                         包含采购清单
                       </el-tag>
                     </div>
@@ -84,7 +84,7 @@
                         @click="importCartItems"
                         class="import-cart-btn"
                       >
-                        <el-icon><ShoppingCart /></el-icon>
+                        <el-icon><i-ep-shopping-cart /></el-icon>
                         {{ t('cart.importCartItems') }}
                       </el-button>
                       
@@ -94,7 +94,7 @@
                         @click="showFileImport = true"
                         class="import-file-btn"
                       >
-                        <el-icon><Upload /></el-icon>
+                        <el-icon><i-ep-upload /></el-icon>
                         {{ t('cart.importFile') }}
                       </el-button>
                       
@@ -102,7 +102,7 @@
                         content="支持Excel/CSV格式的采购清单文件导入" 
                         placement="top"
                       >
-                        <el-icon class="help-icon"><QuestionFilled /></el-icon>
+                        <el-icon class="help-icon"><i-ep-question-filled /></el-icon>
                       </el-tooltip>
                     </div>
                   </el-form-item>
@@ -131,7 +131,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { ShoppingCart, Location, Phone, Message, QuestionFilled } from '@element-plus/icons-vue'
 import { messageService } from '@/services/messages'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'

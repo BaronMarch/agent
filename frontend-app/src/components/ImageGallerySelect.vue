@@ -5,7 +5,7 @@
       @click="showGalleryDialog = true"
       :loading="loading"
     >
-      <el-icon><Picture /></el-icon>
+      <el-icon><i-ep-picture /></el-icon>
       {{ $t('products.selectFromGallery') }}
     </el-button>
 
@@ -25,7 +25,7 @@
             style="width: 300px; margin-right: 16px;"
           >
             <template #prefix>
-              <el-icon><Search /></el-icon>
+              <el-icon><i-ep-search /></el-icon>
             </template>
           </el-input>
           
@@ -124,7 +124,6 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
-import { Picture, Search } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { mediaService, type Media } from '@/services/media'

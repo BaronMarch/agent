@@ -150,6 +150,7 @@ def run_command(cmd_def: dict, date_str: str) -> int:
             "returncode": returncode,
             "outputs": written_paths,
             "stderr_preview": (captured_stderr or "")[:4000],
+            "stdout_preview": (captured_stdout or "")[:4000],
         }
         audit_name = f"{date_str}-{cmd_def.get('id','unknown')}.audit.json"
         audit_path = LOGS_DIR / audit_name
@@ -169,14 +170,75 @@ def run_command(cmd_def: dict, date_str: str) -> int:
     return returncode
 
 
+def menu_mode(cmds: list, date_str: str) -> int:
+    """A minimal interactive TUI without external deps.
+    - Filter by keyword
+    - Select command by index to view details
+    - Run selected command and show summary
+    """
+    filtered = list(cmds)
+    while True:
+        os.system("" if os.name == "nt" else "clear")
+        print("=== Automation Console — Menu ===")
+        print("f <kw>: filter  |  v <idx>: view  |  r <idx>: run  |  q: quit")
+        print("---------------------------------")
+        for i, c in enumerate(filtered):
+            print(f"[{i}] {c.get('id')}\t{c.get('name','')}\t{c.get('desc','')}")
+        try:
+            cmdline = input("\n> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()  # newline
+            return 0
+        if not cmdline:
+            continue
+        if cmdline in ("q", "quit", ":q"):
+            return 0
+        if cmdline.startswith("f "):
+            kw = cmdline[2:].strip().lower()
+            filtered = [c for c in cmds if kw in json.dumps(c, ensure_ascii=False).lower()]
+            continue
+        if cmdline.startswith("v ") or cmdline.startswith("r "):
+            action = cmdline[0]
+            try:
+                idx = int(cmdline[2:].strip())
+            except ValueError:
+                print("Invalid index. Press Enter...")
+                input()
+                continue
+            if not (0 <= idx < len(filtered)):
+                print("Index out of range. Press Enter...")
+                input()
+                continue
+            target = filtered[idx]
+            if action == "v":
+                print("\n--- Command Detail ---")
+                print(json.dumps(target, ensure_ascii=False, indent=2))
+                input("\nPress Enter to continue...")
+                continue
+            if action == "r":
+                # Ensure audit enabled by default in menu mode unless explicitly disabled
+                target.setdefault("audit", {}).setdefault("enabled", True)
+                rc = run_command(target, date_str)
+                print(f"\nFinished: rc={rc}. Press Enter to continue...")
+                input()
+                continue
+        print("Unrecognized command. Use 'f <kw>' | 'v <idx>' | 'r <idx>' | 'q'. Press Enter...")
+        input()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Automation Console (Phase 1) Loader")
     parser.add_argument("--list", action="store_true", help="List available command IDs")
     parser.add_argument("--run", dest="run_id", help="Run a command by id")
     parser.add_argument("--date", dest="date_str", help="Override date placeholder, default YYYY-MM-DD")
+    parser.add_argument("--menu", action="store_true", help="Interactive menu (no external deps)")
     args = parser.parse_args()
 
     cmds = load_commands()
+
+    if args.menu:
+        date_str = args.date_str or datetime.now().strftime("%Y-%m-%d")
+        return menu_mode(cmds, date_str)
 
     if args.list:
         print(list_commands(cmds))

@@ -3,13 +3,13 @@
     <div class="cart-header">
       <h3>{{ $t('cart.title') }}</h3>
       <el-button link @click="closePanel">
-        <el-icon><Close /></el-icon>
+        <el-icon><i-ep-close /></el-icon>
       </el-button>
     </div>
 
     <div class="cart-content">
       <div v-if="items.length === 0" class="empty-cart">
-        <el-icon><Document /></el-icon>
+        <el-icon><i-ep-document /></el-icon>
         <p>{{ $t('cart.empty') }}</p>
       </div>
 
@@ -50,7 +50,7 @@
               @click="removeItem(item.product.id)"
               :title="$t('cart.remove')"
             >
-              <el-icon><Delete /></el-icon>
+              <el-icon><i-ep-delete /></el-icon>
             </el-button>
           </div>
         </div>
@@ -59,17 +59,17 @@
 
     <div v-if="items.length > 0" class="cart-actions">
       <el-button type="primary" @click="sendEmail" class="action-btn">
-        <el-icon><Message /></el-icon>
+        <el-icon><i-ep-message /></el-icon>
         {{ $t('cart.sendEmail') }}
       </el-button>
 
       <el-button @click="copyToClipboard" class="action-btn">
-        <el-icon><DocumentCopy /></el-icon>
+        <el-icon><i-ep-document-copy /></el-icon>
         {{ $t('cart.copyContent') }}
       </el-button>
 
       <el-button @click="openMessageForm" class="action-btn">
-        <el-icon><ChatDotRound /></el-icon>
+        <el-icon><i-ep-chat-dot-round /></el-icon>
         {{ $t('cart.leaveMessage') }}
       </el-button>
 
@@ -85,7 +85,7 @@ import { storeToRefs } from 'pinia'
 import { onMounted, onUnmounted } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useRouter } from 'vue-router'
-import { Close, Document, Delete, Message, ChatDotRound, DocumentCopy } from '@element-plus/icons-vue'
+ 
 import { ElMessage } from 'element-plus'
 
 const cartStore = useCartStore()

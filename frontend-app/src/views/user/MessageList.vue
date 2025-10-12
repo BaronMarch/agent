@@ -53,8 +53,8 @@
           <!-- 展开/折叠按钮 -->
           <el-button size="small" class="expand-btn" @click.stop="toggleExpand(message.id)">
             <el-icon>
-              <ArrowUp v-if="expandedMessages.includes(message.id)" />
-              <ArrowDown v-else />
+              <i-ep-arrow-up v-if="expandedMessages.includes(message.id)" />
+              <i-ep-arrow-down v-else />
             </el-icon>
           </el-button>
         </div>
@@ -72,7 +72,7 @@
               :type="message.is_important ? 'warning' : 'default'" 
               @click.stop="toggleImportant(message)"
             >
-              <el-icon><Star /></el-icon>
+              <el-icon><i-ep-star /></el-icon>
               {{ message.is_important ? '取消重要' : '标记重要' }}
             </el-button>
             <el-button 
@@ -81,7 +81,7 @@
               @click.stop="replyMessage(message)"
               v-if="!message.is_sent"
             >
-              <el-icon><Star /></el-icon>
+              <el-icon><i-ep-star /></el-icon>
               回复
             </el-button>
             <el-button 
@@ -89,7 +89,7 @@
               type="danger" 
               @click.stop="deleteMessage(message)"
             >
-              <el-icon><Delete /></el-icon>
+              <el-icon><i-ep-delete /></el-icon>
               删除
             </el-button>
           </div>
@@ -102,7 +102,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Star, Delete, ArrowUp, ArrowDown } from '@element-plus/icons-vue'
 import { userMessageService } from '@/services/user-messages'
 
 interface UserMessage {

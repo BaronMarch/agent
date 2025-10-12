@@ -57,7 +57,7 @@
         <div class="session-item" v-for="session in sessions" :key="session.id">
           <div class="session-info">
             <div class="session-device">
-              <el-icon><Monitor /></el-icon>
+              <el-icon><i-ep-monitor /></el-icon>
               <span>{{ session.device }}</span>
             </div>
             <div class="session-details">
@@ -98,7 +98,6 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { Monitor } from '@element-plus/icons-vue'
 import { userService } from '@/services/user'
 
 interface PasswordForm {

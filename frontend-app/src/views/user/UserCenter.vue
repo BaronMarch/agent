@@ -14,15 +14,15 @@
           @select="handleMenuSelect"
         >
           <el-menu-item index="profile">
-            <el-icon><User /></el-icon>
+            <el-icon><i-ep-user /></el-icon>
             <span>{{ $t('user.menu.profile') }}</span>
           </el-menu-item>
           <el-menu-item index="security">
-            <el-icon><Lock /></el-icon>
+            <el-icon><i-ep-lock /></el-icon>
             <span>{{ $t('user.menu.security') }}</span>
           </el-menu-item>
           <el-menu-item index="messages">
-            <el-icon><Message /></el-icon>
+            <el-icon><i-ep-message /></el-icon>
             <span>{{ $t('user.menu.messages') }}</span>
           </el-menu-item>
         </el-menu>
@@ -39,7 +39,6 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { User, Lock, Message } from '@element-plus/icons-vue'
 
 const route = useRoute()
 const router = useRouter()

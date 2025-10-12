@@ -9,7 +9,7 @@
         @input="handleSearch"
       >
         <template #prefix>
-          <el-icon><Search /></el-icon>
+          <el-icon><i-ep-search /></el-icon>
         </template>
       </el-input>
     </div>
@@ -54,8 +54,8 @@
                 class="expand-icon"
                 @click.stop="toggleCategory(category)"
               >
-                <ArrowRight v-if="!category.expanded" />
-                <ArrowDown v-else />
+                <i-ep-arrow-right v-if="!category.expanded" />
+                <i-ep-arrow-down v-else />
               </el-icon>
               
               <!-- 分类名称 -->
@@ -66,7 +66,7 @@
                 v-if="isCategorySelected(category)" 
                 class="selected-icon"
               >
-                <Check />
+                <i-ep-check />
               </el-icon>
             </div>
 
@@ -107,7 +107,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
 import { debounce } from 'lodash-es'
-import { Search, ArrowRight, ArrowDown, Check } from '@element-plus/icons-vue'
+ 
 import { useI18n } from 'vue-i18n'
 import type { ProductCategory, CategoryTreeNode } from '@/types/category'
 

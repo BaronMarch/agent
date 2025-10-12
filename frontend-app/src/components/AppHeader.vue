@@ -46,12 +46,12 @@
           </div>
           <el-dropdown trigger="click" class="user-dropdown">
             <span class="el-dropdown-link">
-              <el-icon><ArrowDown /></el-icon>
+              <el-icon><i-ep-arrow-down /></el-icon>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item @click="logout">
-                  <el-icon><SwitchButton /></el-icon>
+                  <el-icon><i-ep-switch-button /></el-icon>
                   退出登录
                 </el-dropdown-item>
               </el-dropdown-menu>
@@ -71,7 +71,7 @@
         <LanguageSwitcher />
         
         <el-button link @click="toggleCart" class="cart-btn">
-          <el-icon><Document /></el-icon>
+          <el-icon><i-ep-document /></el-icon>
           <span class="cart-badge" v-if="cartCount > 0">{{ cartCount }}</span>
           <span class="cart-text">{{ $t('cart.purchaseOrder') }}</span>
         </el-button>
@@ -83,7 +83,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Document, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import { useCartStore } from '@/stores/cart'
 import { useAuthStore } from '@/stores/auth'

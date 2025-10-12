@@ -1,6 +1,6 @@
 # Automation Console Evaluation
 
-> 更新时间：2025-10-10 21:52 (UTC+08:00)
+> 更新时间：2025-10-12 21:38 (UTC+08:00)
 
 ## 1. 背景
 - 现有每日例行需要人工运行 `make daily-start` / `make daily-end`、激活虚拟环境、执行测试命令、整理 `DDD.md` / `DDDMANUAL.md`。
@@ -37,11 +37,31 @@
 - Phase 2：评估 Web 控制台（方案 B）可行性，结合身份认证与审计功能。
 - Phase 3：与 CI/CD（方案 C）联动，实现远程触发与备份执行。
 
+### Phase 2 更新（2025-10-12）
+- **交互式菜单（无外部依赖）**：`python scripts/automation_console.py --menu`
+  - 支持命令过滤（`f <kw>`）、查看详情（`v <idx>`）、执行命令（`r <idx>`）。
+  - 执行结果自动写入 `docs/logs/` 并生成审计 JSON。
+- **审计增强**：新增 `stdout_preview` 字段，便于快速浏览标准输出摘要。
+
 ## 6. 后续任务
 - 编制操作台需求清单（角色、命令、日志存储、权限）。
 - 设计数据模型（操作记录、执行状态、输出快照）。
 - 在 `DDD.md` 与 `DDDMANUAL.md` 同步此评估结论及推进计划。
 - 原型阶段：选用 `Textual` + Python 脚本集成 `make` 目标与日志输出。
+
+## 6.1 快速开始（TUI）
+- 列出命令：
+  ```bash
+  python scripts/automation_console.py --list
+  ```
+- 交互式菜单：
+  ```bash
+  python scripts/automation_console.py --menu
+  # 在界面中：
+  # f <kw>  过滤关键字
+  # v <idx> 查看命令详情
+  # r <idx> 执行命令（默认开启审计）
+  ```
 
 ## 7. Phase 1 命令清单（草案）
 - **环境与依赖**

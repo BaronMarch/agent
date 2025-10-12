@@ -28,7 +28,7 @@
                 <!-- 主图 -->
                 <div class="main-image" v-if="(getProductMainImage(product) || hasGalleryImages) && !imageLoadError">
                   <div class="image-loading" v-if="imageLoading">
-                    <el-icon class="loading-icon"><Picture /></el-icon>
+                    <el-icon class="loading-icon"><i-ep-picture /></el-icon>
                     <span>{{ $t('common.loading') }}</span>
                   </div>
                   <img 
@@ -41,7 +41,7 @@
                   />
                 </div>
                 <div class="image-placeholder" v-if="!getProductMainImage(product) && !hasGalleryImages">
-                  <el-icon><Picture /></el-icon>
+                  <el-icon><i-ep-picture /></el-icon>
                   <p>{{ $t('products.noImage') }}</p>
                 </div>
                 
@@ -65,7 +65,7 @@
                     :disabled="currentImageIndex === 0"
                     @click="prevImage"
                   >
-                    <el-icon><ArrowLeft /></el-icon>
+                    <el-icon><i-ep-arrow-left /></el-icon>
                   </el-button>
                   <span class="image-counter">
                     {{ currentImageIndex + 1 }} / {{ product.gallery_images!.length }}
@@ -75,7 +75,7 @@
                     :disabled="currentImageIndex === product.gallery_images!.length - 1"
                     @click="nextImage"
                   >
-                    <el-icon><ArrowRight /></el-icon>
+                    <el-icon><i-ep-arrow-right /></el-icon>
                   </el-button>
                 </div>
               </div>
@@ -125,7 +125,7 @@
                     @click="addToCart"
                     class="cart-btn"
                   >
-                    <el-icon><ShoppingCart /></el-icon>
+                    <el-icon><i-ep-shopping-cart /></el-icon>
                     {{ $t('cart.addToCart') }}
                   </el-button>
                   
@@ -189,7 +189,6 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Picture, ArrowLeft, ArrowRight, ShoppingCart } from '@element-plus/icons-vue'
 import { productService, type Product, type ProductCategory } from '@/services/products'
 import { useI18n } from 'vue-i18n'
 import BreadcrumbNav from '@/components/BreadcrumbNav.vue'

@@ -1,6 +1,6 @@
 # Continuous Integration Workflows
 
-> 更新时间：2025-10-10 22:05 (UTC+08:00)
+> 更新时间：2025-10-12 22:05 (UTC+08:00)
 
 ## 1. 概览
 - 仓库当前启用三条 GitHub Actions 工作流：后端基线、前端构建与集成流水线。
@@ -10,13 +10,18 @@
 ## 2. 工作流明细
 - **Backend CI**（`backend-ci.yml`）
   - 步骤：安装依赖 → 生成环境文档（检查模式）→ `python manage.py check` → `migrate --noinput` → `python manage.py test`。
+  - Gate：使用 `dorny/paths-filter@v3`，仅当 `backend/requirements.txt` 变更时才执行“环境文档（检查模式）”。
   - 服务：PostgreSQL 16（数据库名 `linden`，用户 `linden`）。
   - 关键变量：`DATABASE_URL=postgres://linden:linden@localhost:5432/linden`。
 - **Frontend CI**（`frontend-ci.yml`，2025-10-10 新增）
   - 步骤：`npm ci` → `npx eslint .` → `npm run test -- --run`（Vitest）→ `npm run build` → 上传 `frontend-app/dist` 产物。
   - Node 版本：`20`，启用 npm 缓存。
+  - 环境：在“Run unit tests/Build”步骤注入 `SASS_SILENCE_DEPRECATIONS="*"`，静默 Dart Sass legacy JS API 弃用提示。
+  - E2E：新增 Playwright 任务（`e2e` Job），执行 `npx playwright install --with-deps` → `npm run test:e2e`，并上传 `playwright-report` 为构件。
+  - 触发：支持 `workflow_dispatch` 手动触发，以及针对 `frontend-app/**` 变更的 `push`/`pull_request`。
 - **Integration CI**（`integration-ci.yml`，2025-10-10 新增）
   - 前端 Job：`npm ci` → `npm run build`。
+    - 环境：在“Build”步骤注入 `SASS_SILENCE_DEPRECATIONS="*"`。
   - 后端 Job（依赖前端完成）：PostgreSQL 16 → `python manage.py check --fail-level WARNING` → `makemigrations --check --dry-run` → `migrate --noinput` → `python manage.py test`。
   - 环境变量：`DATABASE_URL`、`DJANGO_SECRET_KEY=dummy`、`DJANGO_DEBUG=false`。
 

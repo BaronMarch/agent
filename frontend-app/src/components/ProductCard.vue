@@ -7,7 +7,7 @@
         @error="handleImageError"
       />
       <div v-if="props.product.is_featured" class="featured-badge">
-        <el-icon><Star /></el-icon>
+        <el-icon><i-ep-star /></el-icon>
         {{ t('products.featured') }}
       </div>
     </div>
@@ -47,7 +47,6 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { Star } from '@element-plus/icons-vue'
 import { type Product } from '@/services/products'
 
 interface Props {
