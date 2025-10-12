@@ -3,6 +3,20 @@ daily-start:
 
 daily-end:
 	@./scripts/daily_prompt.sh end
+.PHONY: daily-start-copy daily-end-copy
+
+daily-start-copy:
+	@./scripts/daily_prompt.sh start --copy
+
+daily-end-copy:
+	@./scripts/daily_prompt.sh end --copy
+.PHONY: dsc dec
+
+dsc:
+	@./scripts/daily_prompt.sh start --copy
+
+dec:
+	@./scripts/daily_prompt.sh end --copy
 .PHONY: help sync-env-doc check-env-doc
 
 help:
