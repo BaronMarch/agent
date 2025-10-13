@@ -4225,3 +4225,36 @@ WINDSURF 添加
 
 ### 原文记录确认
 - 本次会话的用户问题与助手回答已逐条整理写入“问题 / 回答”，如有遗漏将在下一会话优先补齐。
+
+## 2025-10-13 10:41 收工：prompts 增强与 PR 模板
+
+### 工作进展
+- 完成 `docs/prompts/daily_start.md` 增强（加入 PR/CI/E2E 元数据清单）。
+- 重构 `docs/prompts/daily_end.md`（加入收口检查清单与示例片段）。
+- 新增 `.github/pull_request_template.md`（GitHub 识别位置）。
+
+### PR / CI / E2E 记录
+- PR：<链接待补>
+- Workflow：<链接待补>
+- 关键 Commit：`90d4284`（分支）
+
+### 状态 / 下一步
+- 状态：已开启 Auto-merge，等待 CI 通过后自动合并至 `main`。
+- 下一步：
+  - 合并后（可选）删除旧模板 `docs/.github/PULL_REQUEST_TEMPLATE.md`。
+  - 在本段补齐 PR/CI 链接与结果。
+
+### 原文记录确认
+- 本次会话原文已完整写入本段，若有缺失将在下一会话优先补齐。
+
+#### 补充记录（prompts 与 PR 模板增强 PR 回填）
+- PR：https://github.com/BaronMarch/lindencli/pull/11
+- Workflow：https://github.com/BaronMarch/lindencli/pull/11/checks
+- Merge Commit：
+- 状态：已自动合并至 
+
+#### 补充记录（prompts 与 PR 模板增强 PR 回填）
+- PR：https://github.com/BaronMarch/lindencli/pull/11
+- Workflow：https://github.com/BaronMarch/lindencli/pull/11/checks
+- Merge Commit：`61dbd5fa9d73b9dc8d16e67483e37abf1aab0b9b`
+- 状态：已自动合并至 `main`
