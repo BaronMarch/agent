@@ -24,8 +24,10 @@ export const useAppStore = defineStore('app', {
     },
     
     setLocale(locale: string) {
-      this.currentLocale = locale
-      localStorage.setItem('preferred_locale', locale)
+      const allowed = ['zh-CN', 'en-US', 'de-DE']
+      const normalized = allowed.includes(locale) ? locale : 'zh-CN'
+      this.currentLocale = normalized
+      localStorage.setItem('preferred_locale', normalized)
     },
     
     setTheme(theme: 'light' | 'dark') {

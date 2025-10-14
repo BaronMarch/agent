@@ -17,10 +17,6 @@
       :label="'🇩🇪 ' + ($t && $t('common.german') ? $t('common.german') : '德文')" 
       value="de-DE" 
     />
-    <el-option 
-      :label="'🇷🇺 ' + ($t && $t('common.russian') ? $t('common.russian') : '俄文')" 
-      value="ru-RU" 
-    />
   </el-select>
 </template>
 
