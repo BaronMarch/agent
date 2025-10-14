@@ -1,5 +1,5 @@
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import TestCase, override_settings, tag
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -7,6 +7,7 @@ from rest_framework.test import APITestCase
 from cms.models import Message
 
 
+@tag('communication', 'api')
 class MessageAPITestCase(APITestCase):
     def setUp(self):
         cache.clear()
@@ -124,6 +125,7 @@ class MessageAPITestCase(APITestCase):
         self.assertIn(response.status_code, [status.HTTP_201_CREATED, status.HTTP_400_BAD_REQUEST])
 
 
+@tag('communication', 'model')
 class MessageModelTest(TestCase):
     def test_message_creation(self):
         """测试留言模型创建"""

@@ -1,10 +1,11 @@
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, tag
 from django.urls import reverse
 
 from cms.models import ContentStatus, Page
 
 
+@tag('content', 'workflow')
 class ContentWorkflowTests(TestCase):
     def setUp(self):
         User = get_user_model()

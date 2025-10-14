@@ -1,6 +1,6 @@
 # DDD Manual
 
-> 更新时间：2025-10-13 00:25 (UTC+08:00)
+> 更新时间：2025-10-13 18:07 (UTC+08:00)
 
 ## 每日启动 Checklist
  - **[加载上下文]** 打开 `DDDMANUAL.md`、`DDD.md` 末尾最近会话，确认最新待办与决策。
@@ -12,6 +12,8 @@
  - **[每日收工提示词 B]** 打开 `docs/prompts/daily_end.md`，或运行 `make daily-end`（调用 `scripts/daily_prompt.sh end`）获取提示词，粘贴给助手后逐条写入本次对话的完整原文、命令和记录，将 `DDD.md` 文末追加更新并同步 `DDDMANUAL.md`（更新时间戳、近期重点、历史变更）。亦可使用 `make dec` 一键复制提示词（等价于 `./scripts/daily_prompt.sh end --copy`）。
  - **[记录执行结果]** 将执行结果、遇到的问题、解决方案、新的待办项完整写入 `DDD.md`，确保可追溯。
  - **[同日分段编号]** 如当日新增多段会话记录，在 `DDD.md` 中使用 `## <日期> 对话 #<序号>` 标题格式区分多个上下文。
+ - **[前向滚动归档]** 自 2025-10-13 起，原文转录写入 `docs/logs/YYYY/YYYY-MM-DD-#K.md`；`DDD.md` 作为“索引 + 最近 N 天全文（默认 N=5）”，历史段落通过索引链接访问（UTC+08:00）。
+
 1. [项目蓝图](#项目蓝图)
 2. [执行手册](#执行手册)
 3. [运维与验收](#运维与验收)
@@ -239,14 +241,18 @@
 - 2025-10-11 01:38：更新 CI 验证策略为“仅通过 PR 实跑”，记录 `DDD.md` 最新对话、命令与待办，保持双轨同步。
 - 2025-10-11 14:10：记录 CI 修复（后端 PYTHONPATH、前端 ESLint/TS 修复、`npm run lint/build/test` 验证）并更新 PR 草稿 `docs/pr-draft-2025-10-10-ci-docs.md`。
 - 2025-10-11 14:52：追加 GitHub Actions 复跑成功记录，注明 `PYTHONPATH=${{ github.workspace }}` 调整及三条 workflow 全绿。
-- 2025-10-11 15:14：总结 Element Plus 警告清理、CI 收尾及后续提醒；确认 `DDD.md` 对话 #2 已记录原文。
- - 2025-10-12 15:31：统一 CI PostgreSQL 至 16（`backend-ci.yml`）、更新 `docs/CI.md` 与 `docs/pr-draft-2025-10-10-ci-docs.md`；新增 `docs/automation-console.commands.yaml` 并补充 `docs/automation-console.md`；记录本地后端/前端验证结果。
+ - 2025-10-11 15:14：总结 Element Plus 警告清理、CI 收尾及后续提醒；确认 `DDD.md` 对话 #2 已记录原文。
+  - 2025-10-12 15:31：统一 CI PostgreSQL 至 16（`backend-ci.yml`）、更新 `docs/CI.md` 与 `docs/pr-draft-2025-10-10-ci-docs.md`；新增 `docs/automation-console.commands.yaml` 并补充 `docs/automation-console.md`；记录本地后端/前端验证结果。
+ - 2025-10-13 10:41：同步 `docs/prompts/daily_start.md`、`docs/prompts/daily_end.md` 增强；新增 `.github/pull_request_template.md`，对齐 PR 规范与 CI 链接记录。
+ - 2025-10-13 13:52：增强 PR 模板与 prompts 已合入（PR#11）；`DDD.md` 追加 PR/Checks/合并提交回填；启动 Frontend CI 修复（扩展 `frontend-app/.eslintignore`/`.gitignore` 忽略产物，准备提交 PR 复跑）。
+ - 2025-10-13 14:00：更新手册时间戳至当前会话时间；记录历史变更：增强 PR 模板与 prompts、启动 Frontend CI 修复。
+ - 2025-10-13 17:46：启用“日志前向滚动归档”（默认保留 N=5 天）；为后端测试添加领域标签并新增 Catalog/Media 最小 API 用例以支持按领域独立测试。
 
 ---
 
 ## 附录
 
-### A. 术语表
+{{ ... }}
 - 参考 `docs/GLOSSARY.md`
 
 ### B. 常用命令 / 脚本
@@ -262,6 +268,7 @@
   2. 告知我需要同步的关键点，我将从最新会话中提炼信息，更新 `DDDMANUAL.md` 的相关章节。
   3. 若涉及新上下文/流程，先在 `DDDMANUAL.md` 中创建空白章节，再逐步补充细节。
 - **版本标记**：每次更新 `DDDMANUAL.md` 时，刷新顶部时间戳，并在“历史变更”添加摘要。
+- **前向滚动归档**：原文转录写入 `docs/logs/YYYY/YYYY-MM-DD-#K.md`；`DDD.md` 仅保留“索引 + 最近 N 天（N=5）”。同日多会话以 `#1/#2/...` 编号；引用使用相对路径。
 - **定期复审**：每周（或重要里程碑后）检查手册结构是否需要增补，如测试命令、CI 步骤、Ops 方案等。
 - **收工提示**：使用“每日收工提示词 B”整理问答、执行记录，将 `DDD.md` 文末追加更新并同步 `DDDMANUAL.md`（更新时间戳、近期重点、历史变更）。
 

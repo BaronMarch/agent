@@ -4226,6 +4226,8 @@ WINDSURF 添加
 ### 原文记录确认
 - 本次会话的用户问题与助手回答已逐条整理写入“问题 / 回答”，如有遗漏将在下一会话优先补齐。
 
+- 2025-10-13 #1：前向滚动归档与测试增强（PR #13） -> docs/logs/2025/2025-10-13-#1.md
+
 ## 2025-10-13 10:41 收工：prompts 增强与 PR 模板
 
 ### 工作进展
@@ -4245,16 +4247,4 @@ WINDSURF 添加
   - 在本段补齐 PR/CI 链接与结果。
 
 ### 原文记录确认
-- 本次会话原文已完整写入本段，若有缺失将在下一会话优先补齐。
-
-#### 补充记录（prompts 与 PR 模板增强 PR 回填）
-- PR：https://github.com/BaronMarch/lindencli/pull/11
-- Workflow：https://github.com/BaronMarch/lindencli/pull/11/checks
-- Merge Commit：
-- 状态：已自动合并至 
-
-#### 补充记录（prompts 与 PR 模板增强 PR 回填）
-- PR：https://github.com/BaronMarch/lindencli/pull/11
-- Workflow：https://github.com/BaronMarch/lindencli/pull/11/checks
-- Merge Commit：`61dbd5fa9d73b9dc8d16e67483e37abf1aab0b9b`
-- 状态：已自动合并至 `main`
+- 本次会话原文已完整写入本段，若有缺失将在下一会话优先

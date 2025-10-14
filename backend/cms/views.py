@@ -550,7 +550,7 @@ class MediaViewSet(viewsets.ModelViewSet):
             .values('file_type')\
             .annotate(count=models.Count('id'))
         
-        return Response(file_types)
+        return Response(list(file_types))
     
     @action(detail=False, methods=['get'])
     def check_duplicate(self, request):

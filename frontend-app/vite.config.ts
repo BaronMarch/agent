@@ -33,6 +33,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/tests/setup.ts',
     css: true,
+    include: ['src/**/*.{test,spec}.{ts,tsx,vue}', 'src/**/__tests__/*.{ts,tsx,vue}'],
+    exclude: ['e2e/**', 'playwright/**', 'node_modules/**', 'dist/**'],
     coverage: {
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{ts,tsx,vue}'],

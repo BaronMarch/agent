@@ -117,7 +117,7 @@ test.describe('Critical user flows', () => {
     await expect(page.locator('.cart-panel.open')).toBeVisible()
 
     // Go to contact page via cart panel action (leave message)
-    await page.getByRole('button', { name: /留言|Message/i }).click()
+    await page.locator('.cart-panel.open').getByRole('button', { name: /留言询价|Message/i }).click()
     await expect(page).toHaveURL(/\/contact/i)
 
     // Contact page shows cart indicator and prefilled message content

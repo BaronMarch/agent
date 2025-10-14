@@ -1,11 +1,13 @@
 from django.urls import reverse
 from django.contrib.auth import get_user_model
+from django.test import tag
 from rest_framework.test import APITestCase
 from rest_framework import status
 
 from cms.models import ProductCategory, Product, Cart, Message
 
 
+@tag('cart', 'communication', 'contract')
 class CartCommunicationContractTests(APITestCase):
     """验证 Cart ↔ Communication 领域契约是否符合预期。
 

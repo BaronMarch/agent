@@ -2,10 +2,12 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+from django.test import tag
 
 User = get_user_model()
 
 
+@tag('identity', 'api')
 class LoginAPITestCase(APITestCase):
     def setUp(self):
         self.user = User.objects.create_user(
