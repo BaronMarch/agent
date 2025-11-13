@@ -28,6 +28,17 @@
 4. **测试与验证**
    - 单元测试、契约测试、集成测试（参考 `docs/TESTING.md`）
    - 性能/安全验证（如适用）
+   - 手动网页端功能测试（补充）
+     - 说明：当变更影响 UI、交互或外部集成时，除自动化测试外建议进行短时的人工验证。
+     - 手动检查表（最小集）：
+       - [ ] 启动后端与前端服务，能正常载入主页面
+       - [ ] 登录/登出流程是否正常（包含错误用例）
+       - [ ] 关键业务流（示例：创建->编辑->提交）能完成且无 JS 错误
+       - [ ] 上传/下载/文件预览在目标浏览器可用
+       - [ ] 响应式布局在常用尺寸（手机/平板/桌面）无显著错位
+       - [ ] 若涉及外部 API，已在沙箱或凭证环境验证交互
+     - 记录：把截图、屏幕录制或复现步骤保存到 `logs/manual-ui/` 并在 PR 描述中引用。
+     - 自动化建议：把稳定的手动用例逐步用 Playwright/Cypress 转为 E2E，用 CI 执行。
 5. **文档与交付**
    - 更新 spec、API 文档、聚合文档、CHANGELOG
    - 提交 PR 与评审说明（参考 `docs/.github/PULL_REQUEST_TEMPLATE.md`）
@@ -52,5 +63,35 @@
 - [ ] 文档与 ADR 已更新
 - [ ] CHANGELOG 与发布说明补充
 - [ ] 与其他上下文的依赖已确认
+
+## 7. 开始 / 结束：可执行指引（对单一领域）
+
+开始（在 VS Code 中）
+1. 新建分支并打开 manifest：
+   - git fetch origin
+   - git switch -c feat/<context>-<task>
+   - 在编辑器中打开并附加：docs/ddd/context_manifests/<context>.manifest.md、docs/ddd/aggregates/<context>.md
+
+2. 运行 dry‑run（生成预览）
+   - .venv/bin/python -m agent.runner --context <context> --dry-run
+   - 审阅输出（或复制 JSON 到 Copilot Chat 让 Agent 进一步修正）
+
+开发-测试循环（反复直到通过）
+1. 生成 -> 审阅：dry‑run 输出后在 Copilot Chat 迭代 prompt 或模板
+2. 写入并 commit（当预览满意）
+   - .venv/bin/python -m agent.runner --context <context> --branch feat/<context>-<task>
+3. 运行测试并收集反馈
+   - pytest -q
+   - 若失败，将 pytest trace 贴回 Copilot Chat 并请求修复（只返回 files JSON），重复循环
+
+结束（交付）
+1. 在 PR 描述中写明：实现范围、测试情况（例如 “3 passed”）、回归风险、后续事项
+2. 创建 PR 并请求 reviewer；在合并后删除测试分支
+3. 更新上下文文档（aggregates、contexts.md、CHANGELOG）
+
+小提示
+- 每次只专注一个小目标（一个聚合或一个用例），避免一次性生成大量文件。
+- 将失败的 trace 写入 logs/agent-feedback.txt 并作为 prompt 的 error_context 传给 LLM，有助于自动修复。
+- 保持分支命名与 TODO/任务 ID 一致，便于追踪（如 feat/identity-user-123）。
 
 > 建议结合 `docs/agents/` 目录下的其他模板（如 Integration Agent、Ops Agent）共同使用，以形成完整的自动化协作流程。
